@@ -27,6 +27,7 @@ const TEXT = {
     jiraSave: 'Save and check',
     jiraClose: 'Close',
     jiraChecking: 'Checking the connection',
+    jiraReading: 'Reading the issue',
     jiraUser: (name) => `Connected as ${name}.`,
     tokenFound: 'The token was found in the environment variable JIRA_PAT. It is sent only to this address and is never shown.',
     tokenMissing: 'There is no token yet. Double-click "Jira token - Windows" in the demo folder, then start the demo or Claude Code again.',
@@ -132,6 +133,7 @@ const TEXT = {
     jiraSave: 'Zapisz i sprawdź',
     jiraClose: 'Zamknij',
     jiraChecking: 'Sprawdzam połączenie',
+    jiraReading: 'Czytam zadanie',
     jiraUser: (name) => `Połączono jako ${name}.`,
     tokenFound: 'Token został znaleziony w zmiennej środowiskowej JIRA_PAT. Trafia tylko pod ten adres i nigdzie go nie widać.',
     tokenMissing: 'Nie ma jeszcze tokenu. Kliknij dwukrotnie „Jira token - Windows” w folderze demo, a potem uruchom demo albo Claude Code ponownie.',
@@ -230,7 +232,7 @@ let seen; // ids already reacted to: { proposal, result }
 let failures = 0;
 let errorTimer;
 let jiraOpen = false; // the settings form is shown
-let jiraNote; // the result of the last check: { user } | { code } | { checking }
+let jiraNote; // the result of the last check: { user } | { code } | { checking } | { reading }
 
 const t = () => TEXT[language];
 /** A text that differs when the window works with an API key. */
@@ -315,6 +317,7 @@ function renderStatus() {
     $('banner-detail').textContent = waiting ? t().queued : slow ? byMode('slow') : t().usual[request.action];
   }
   for (const b of document.querySelectorAll('.needs-claude')) b.disabled = offline || needsKey() || Boolean(request);
+  if (jiraNote?.reading) $('issue-send').disabled = true; // until Jira has answered
   $('example').disabled = offline;
   $('key-form').hidden = !needsKey();
   $('key-send').disabled = offline;
@@ -347,7 +350,7 @@ function renderJira() {
   const note = $('jira-note');
   note.hidden = !jiraNote;
   if (!jiraNote) return;
-  note.textContent = jiraNote.checking ? t().jiraChecking : jiraNote.user ? t().jiraUser(jiraNote.user) : t().errors[jiraNote.code] ?? t().errors.other;
+  note.textContent = jiraNote.checking ? t().jiraChecking : jiraNote.reading ? t().jiraReading : jiraNote.user ? t().jiraUser(jiraNote.user) : t().errors[jiraNote.code] ?? t().errors.other;
   note.classList.toggle('is-bad', Boolean(jiraNote.code));
 }
 
@@ -530,9 +533,15 @@ $('describe').addEventListener('submit', (event) => {
 $('jira-issue').addEventListener('submit', (event) => {
   event.preventDefault();
   act(async () => {
-    $('issue-send').disabled = true; // until Jira has answered
-    await request('propose', { issue: $('issue').value });
-    $('issue').value = '';
+    jiraNote = { reading: true };
+    render();
+    try {
+      await request('propose', { issue: $('issue').value });
+      $('issue').value = '';
+    } finally {
+      jiraNote = undefined;
+      render();
+    }
   });
 });
 $('jira-settings').addEventListener('submit', async (event) => {
