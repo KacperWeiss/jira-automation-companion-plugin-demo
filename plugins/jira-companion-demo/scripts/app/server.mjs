@@ -9,6 +9,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inside, isSlug, listMockups, openExample, readMockup, systemLanguage, writeAtomic } from '../lib/store.mjs';
 import { pageName, renderPage } from '../lib/mockup-html.mjs';
+import { ApiError, checkKey, looksLikeKey } from '../api/client.mjs';
+import { runWorker } from '../api/worker.mjs';
 import { RequestError, Session } from './session.mjs';
 
 const UI = path.join(path.dirname(fileURLToPath(import.meta.url)), 'ui');
@@ -19,7 +21,7 @@ const STATIC = new Map([
 ]);
 const APP_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const PREVIEW_CSP = "script-src 'none'; frame-ancestors 'self'";
-const HOW_TO_OPEN = 'Type /jira-companion-demo:app in Claude Code to open the window.';
+const HOW_TO_OPEN = 'Type /jira-companion-demo:app in Claude Code, or start the demo again, to open the window.';
 const WAIT_MS = 45_000;
 const LINK_MS = 120_000;
 const MAX_BODY = 64 * 1024;
@@ -88,8 +90,12 @@ async function writeSessionFile(home, id, data) {
   return file;
 }
 
-/** Starts the server for one Claude Code session. home: the demo's folder. */
-export async function startApp(home, { language = systemLanguage(), waitMs = WAIT_MS } = {}) {
+/**
+ * Starts the server. home: the demo's folder. The work is done by Claude Code through the waiting
+ * command, or, with api ({ key?, url? }), here with the user's API key, until the window closes
+ * (onClosed). The key lives only in this object: no file, log or answer ever has it.
+ */
+export async function startApp(home, { language = systemLanguage(), waitMs = WAIT_MS, api, onClosed = () => {} } = {}) {
   const session = new Session(home);
   const id = crypto.randomBytes(4).toString('hex');
   const cookie = secret();
@@ -98,6 +104,8 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   let origin;
   let cookieName;
   let saved = { at: 0, mockups: [] };
+
+  const access = api && { key: api.key, url: api.url, forget: () => { access.key = undefined; } };
 
   const savedMockups = () => {
     if (Date.now() - saved.at > 3000) saved = { at: Date.now(), mockups: listMockups(home).slice(0, 100) };
@@ -113,7 +121,7 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   }
 
   async function agentWait(req, res, again) {
-    if (!same(req.headers['x-jca-key'], agentKey)) return send(res, 403, 'forbidden');
+    if (access || !same(req.headers['x-jca-key'], agentKey)) return send(res, 403, 'forbidden');
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), waitMs);
     res.on('close', () => abort.abort());
@@ -148,7 +156,10 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   }
 
   const actions = {
-    '/api/request': (body) => session.submit(body),
+    '/api/request': (body) => {
+      if (access && !access.key) throw new RequestError('no-key');
+      return session.submit(body);
+    },
     '/api/cancel': () => session.cancel(),
     '/api/start-over': () => session.startOver(),
     '/api/bye': () => session.windowBye(),
@@ -159,6 +170,19 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
       return { slug: r.slug };
     },
   };
+
+  if (access) {
+    actions['/api/key'] = async ({ key }) => {
+      const given = typeof key === 'string' ? key.trim() : '';
+      if (!looksLikeKey(given)) throw new RequestError('key-invalid');
+      await checkKey(given, { url: access.url });
+      access.key = given;
+    };
+    actions['/api/forget-key'] = () => {
+      session.cancel();
+      access.forget();
+    };
+  }
 
   async function handle(req, res) {
     // Only our own address: a web page that points its own name at 127.0.0.1 is refused.
@@ -177,7 +201,7 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
     if (page) return preview(res, page[1], page[2]);
     if (pathname === '/api/state') {
       session.windowSeen();
-      return send(res, 200, { language, ...session.snapshot(), mockups: savedMockups() });
+      return send(res, 200, { language, mode: access ? 'api' : 'claude-code', hasKey: Boolean(access?.key), ...session.snapshot(), mockups: savedMockups() });
     }
     if (pathname === '/api/mockup') return send(res, 200, details(searchParams.get('slug')));
     const file = STATIC.get(pathname);
@@ -188,7 +212,8 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   const server = http.createServer((req, res) => {
     handle(req, res).catch((err) => {
       if (res.headersSent || res.destroyed) return;
-      if (err instanceof RequestError) send(res, err.code === 'busy' ? 409 : 400, { error: err.code });
+      if (err instanceof ApiError) send(res, 400, { error: err.code });
+      else if (err instanceof RequestError) send(res, err.code === 'busy' ? 409 : 400, { error: err.code });
       else send(res, 500, { error: 'internal' });
     });
   });
@@ -198,11 +223,16 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   });
   origin = `http://127.0.0.1:${server.address().port}`;
   cookieName = `jca_demo_${server.address().port}`; // browsers share cookies between ports
-  const file = await writeSessionFile(home, id, { origin, key: agentKey, pid: process.pid });
-  const timer = setInterval(() => session.tick(), 2000);
+  // Only the waiting command needs the file.
+  const file = access ? undefined : await writeSessionFile(home, id, { origin, key: agentKey, pid: process.pid });
+  const timer = setInterval(() => {
+    // Nobody sees the result any more: with an API key the work is stopped, so it costs nothing.
+    if (access && session.windowClosed()) session.cancel();
+    session.tick();
+  }, 2000);
   let stopped = false;
 
-  return {
+  const app = {
     id,
     origin,
     session,
@@ -225,9 +255,18 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
       stopped = true;
       clearInterval(timer);
       session.end();
-      fs.rmSync(file, { force: true });
+      if (file) fs.rmSync(file, { force: true });
       server.close();
       setTimeout(() => server.closeAllConnections(), 200);
     },
   };
+  if (access) {
+    runWorker({ session, home, access, noteWrite: app.noteWrite })
+      .catch((err) => console.error(err))
+      .finally(() => {
+        app.stop();
+        onClosed();
+      });
+  }
+  return app;
 }

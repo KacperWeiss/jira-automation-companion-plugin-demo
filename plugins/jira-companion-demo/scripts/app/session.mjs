@@ -1,4 +1,5 @@
-// The conversation between the app window and whoever does the work (Claude Code). The window sends
+// The conversation between the app window and whoever does the work (Claude Code, or api/worker.mjs
+// with the user's API key; both are "Claude" below). The window sends
 // one small request at a time - an action from a fixed list plus the user's own words, never a
 // ready-made prompt; the rules for each action are in the `app` skill. The answer comes back
 // through reply(), and what can be checked is checked here, by code. No I/O besides the store.
@@ -48,6 +49,8 @@ export class Session {
   lastWait = 0;
   goneSince = null;
   ended = false;
+  /** US dollars, only with an API key: { last, total }; last = the newest request. */
+  cost = { last: 0, total: 0 };
 
   constructor(home) {
     this.home = home;
@@ -65,7 +68,7 @@ export class Session {
     if (!ACTIONS.includes(action)) throw new RequestError('bad-request', 'unknown action');
     if (language !== 'en' && language !== 'pl') throw new RequestError('bad-request', 'unknown language');
     if (this.request) throw new RequestError('busy');
-    const request = { id: newId(), action, language, state: 'queued', since: Date.now(), wrote: new Set() };
+    const request = { id: newId(), action, language, state: 'queued', since: Date.now(), wrote: new Set(), controller: new AbortController() };
     if (action === 'build') {
       if (!this.proposal) throw new RequestError('no-proposal');
       request.proposal = this.#plainProposal();
@@ -85,6 +88,7 @@ export class Session {
       this.#say('you', request.text, request.slug ? { slug: request.slug } : {});
     }
     this.request = request;
+    this.cost.last = 0;
     this.#deliver();
     return { id: request.id };
   }
@@ -100,9 +104,11 @@ export class Session {
   }
 
   /** Ends a request without a result; words that led to no list are not kept for the next one. */
-  #drop(why) {
-    this.#say('app', why, { code: true });
+  #drop(why, detail) {
+    const { action, slug, controller } = this.request;
+    this.#say('app', why, { code: true, ...(detail ? { detail } : {}), ...(action === 'change' ? { slug } : {}) });
     this.request = null;
+    controller.abort();
     if (!this.proposal) this.description = undefined;
   }
 
@@ -148,6 +154,7 @@ export class Session {
       proposal: this.proposal,
       messages: this.messages,
       result: this.result,
+      cost: this.cost,
     };
   }
 
@@ -155,7 +162,7 @@ export class Session {
 
   /** What Claude gets to read: the request without the bookkeeping. */
   #forClaude() {
-    const { id, state, since, wrote, progress, ...rest } = this.request;
+    const { id, state, since, wrote, controller, progress, ...rest } = this.request;
     return { requestId: id, ...rest };
   }
 
@@ -200,6 +207,20 @@ export class Session {
     this.request?.wrote.add(slug);
   }
 
+  /** Aborted when the request ends without an answer, so no more work is paid for. */
+  signalOf(id) {
+    return this.request?.id === id ? this.request.controller.signal : AbortSignal.abort();
+  }
+
+  /** The request cannot be answered; code: one of the window's problem texts. */
+  fail(id, code, detail) {
+    if (this.request?.id === id) this.#drop(code, detail);
+  }
+
+  addCost(usd) {
+    this.cost = { last: this.cost.last + usd, total: this.cost.total + usd };
+  }
+
   /** Claude's answer: { accepted: true } or { accepted: false, reason, ... } with what to do next. */
   reply({ requestId, kind, text: body, title, screens, assumptions } = {}) {
     if (!REPLIES.includes(kind)) throw new RequestError('bad-request', `kind must be one of: ${REPLIES.join(', ')}`);
@@ -237,7 +258,8 @@ export class Session {
         this.description = undefined;
       }
     }
-    this.#say('claude', said, request.slug ? { slug: request.slug } : {});
+    // Before a mockup is built there is none to show the message with.
+    this.#say('claude', said, kind === 'done' || request.action === 'change' ? { slug: request.slug } : {});
     this.request = null;
     return { accepted: true };
   }
@@ -262,6 +284,7 @@ export class Session {
 
   end() {
     this.ended = true;
+    this.request?.controller.abort();
     this.waiter?.resolve({ action: 'closed', reason: 'session-ended' });
   }
 }

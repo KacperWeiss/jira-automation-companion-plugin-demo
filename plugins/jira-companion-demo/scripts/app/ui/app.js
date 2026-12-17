@@ -46,13 +46,42 @@ const TEXT = {
     queuedTitle: 'Claude does not know about your request yet',
     queued: 'Type /jira-companion-demo:app in Claude Code. The request waits here.',
     offlineText: 'Claude Code was closed, so this window no longer works. Start claude again and type /jira-companion-demo:app. Your mockups are saved.',
-    cancelled: 'You stopped this request.',
-    unanswered: 'Claude ended this request without an answer. Try again, or look at the Claude Code window.',
+    keyTitle: 'Connect Claude with your API key',
+    keyText: 'The example and your saved mockups work without it. New mockups are made by Claude and paid from your Claude Console account, usually well under one dollar each.',
+    keyLabel: 'API key',
+    useKey: 'Use this key',
+    keySafe: 'The key stays in the memory of this program until you close the window. It is never saved and is sent only to Anthropic.',
+    keyWhere: 'Where do I get a key?',
+    forgetKey: 'Forget the key',
+    needsKey: 'No API key yet',
+    cost: (last, total) => `Last request about ${last}, together ${total}`,
+    // With an API key there is no Claude Code to look at.
+    api: {
+      slow: 'This takes longer than usual. You can wait or stop it.',
+      offline: 'The demo is closed',
+      offlineText: 'The demo program was closed, so this window no longer works. Start the demo again. Your mockups are saved.',
+    },
+    problems: {
+      cancelled: 'You stopped this request.',
+      unanswered: 'Claude ended this request without an answer. Try again, or look at the Claude Code window.',
+      'key-invalid': 'This API key was not accepted. Enter it again.',
+      'no-credit': 'Your Claude Console account has no credit left or has reached its limit.',
+      'rate-limited': 'Too many requests at once for this key. Wait a minute and try again.',
+      overloaded: 'Claude is overloaded right now. Try again in a moment.',
+      offline: 'No connection to Claude. Check the internet connection and try again.',
+      refused: 'Claude declined this request. Describe the app in other words.',
+      'too-big': 'This mockup became too large. Ask for fewer screens.',
+      'not-built': 'Claude did not manage to build a correct mockup. Try again or describe it more simply.',
+      'no-mockup': 'This mockup cannot be opened. Its file may have been changed or removed.',
+      'api-failed': 'The request did not work.',
+      failed: 'That did not work. Try again.',
+    },
     errors: {
       busy: 'Claude is still working on the previous request.',
       'no-mockup': 'This mockup cannot be opened. Its file may have been changed or removed.',
       'example-unusable': 'The saved copy of the example is damaged. Remove its folder and try again.',
       'too-long': 'This text is too long.',
+      'no-key': 'Enter your API key on the start page first.',
       other: 'That did not work. Try again.',
     },
   },
@@ -98,13 +127,41 @@ const TEXT = {
     queuedTitle: 'Claude jeszcze nie wie o Twojej prośbie',
     queued: 'Wpisz /jira-companion-demo:app w Claude Code. Prośba tu poczeka.',
     offlineText: 'Claude Code został zamknięty, więc to okno już nie działa. Uruchom claude ponownie i wpisz /jira-companion-demo:app. Twoje makiety są zapisane.',
-    cancelled: 'Ta prośba została przerwana.',
-    unanswered: 'Claude zakończył tę prośbę bez odpowiedzi. Spróbuj ponownie albo zajrzyj do okna Claude Code.',
+    keyTitle: 'Połącz Claude swoim kluczem API',
+    keyText: 'Przykład i zapisane makiety działają bez klucza. Nowe makiety tworzy Claude, a koszt pokrywa Twoje konto Claude Console, zwykle znacznie poniżej dolara za makietę.',
+    keyLabel: 'Klucz API',
+    useKey: 'Użyj tego klucza',
+    keySafe: 'Klucz zostaje w pamięci tego programu do zamknięcia okna. Nie jest nigdzie zapisywany i trafia tylko do Anthropic.',
+    keyWhere: 'Skąd wziąć klucz?',
+    forgetKey: 'Zapomnij klucz',
+    needsKey: 'Brak klucza API',
+    cost: (last, total) => `Ostatnia prośba około ${last}, razem ${total}`,
+    api: {
+      slow: 'To trwa dłużej niż zwykle. Możesz poczekać albo przerwać.',
+      offline: 'Demo jest zamknięte',
+      offlineText: 'Program demo został zamknięty, więc to okno już nie działa. Uruchom demo ponownie. Twoje makiety są zapisane.',
+    },
+    problems: {
+      cancelled: 'Ta prośba została przerwana.',
+      unanswered: 'Claude zakończył tę prośbę bez odpowiedzi. Spróbuj ponownie albo zajrzyj do okna Claude Code.',
+      'key-invalid': 'Ten klucz API nie został przyjęty. Wpisz go ponownie.',
+      'no-credit': 'Na Twoim koncie Claude Console skończyły się środki albo osiągnięto limit.',
+      'rate-limited': 'Za dużo próśb naraz dla tego klucza. Odczekaj minutę i spróbuj ponownie.',
+      overloaded: 'Claude jest teraz przeciążony. Spróbuj ponownie za chwilę.',
+      offline: 'Brak połączenia z Claude. Sprawdź internet i spróbuj ponownie.',
+      refused: 'Claude odmówił wykonania tej prośby. Opisz aplikację innymi słowami.',
+      'too-big': 'Ta makieta zrobiła się za duża. Poproś o mniej ekranów.',
+      'not-built': 'Nie udało się zbudować poprawnej makiety. Spróbuj ponownie albo opisz ją prościej.',
+      'no-mockup': 'Tej makiety nie da się otworzyć. Jej plik mógł zostać zmieniony albo usunięty.',
+      'api-failed': 'Prośba się nie powiodła.',
+      failed: 'Nie udało się. Spróbuj ponownie.',
+    },
     errors: {
       busy: 'Claude pracuje jeszcze nad poprzednią prośbą.',
       'no-mockup': 'Tej makiety nie da się otworzyć. Jej plik mógł zostać zmieniony albo usunięty.',
       'example-unusable': 'Zapisana kopia przykładu jest uszkodzona. Usuń jej folder i spróbuj ponownie.',
       'too-long': 'Ten tekst jest za długi.',
+      'no-key': 'Najpierw wpisz klucz API na stronie startowej.',
       other: 'Nie udało się. Spróbuj ponownie.',
     },
   },
@@ -126,6 +183,10 @@ let failures = 0;
 let errorTimer;
 
 const t = () => TEXT[language];
+/** A text that differs when the window works with an API key. */
+const byMode = (name) => (state.mode === 'api' && t().api[name]) || t()[name];
+const needsKey = () => state.mode === 'api' && !state.hasKey;
+const money = (usd) => new Intl.NumberFormat(language, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol' }).format(usd > 0 ? Math.max(usd, 0.01) : 0);
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -142,7 +203,7 @@ async function call(path, body) {
 }
 
 function showError(code) {
-  $('error-text').textContent = t().errors[code] ?? t().errors.other;
+  $('error-text').textContent = t().errors[code] ?? t().problems[code] ?? t().errors.other;
   $('error').hidden = false;
   clearTimeout(errorTimer);
   errorTimer = setTimeout(() => { $('error').hidden = true; }, 8000);
@@ -188,23 +249,28 @@ function renderStatus() {
   const offline = failures >= 3;
   const { listening, started, request } = state;
   const waiting = request?.state === 'queued' && !listening;
-  $('status').className = `status ${offline || (started && !listening) ? 'is-off' : listening ? 'is-on' : ''}`;
-  $('status-text').textContent = offline ? t().offline : request && !waiting ? t().working : listening ? t().connected : started ? t().notListening : t().starting;
+  $('status').className = `status ${offline || (started && !listening) ? 'is-off' : listening && !needsKey() ? 'is-on' : ''}`;
+  $('status-text').textContent = offline ? byMode('offline') : needsKey() ? t().needsKey : request && !waiting ? t().working : listening ? t().connected : started ? t().notListening : t().starting;
 
   $('banner').hidden = !offline && !request;
   $('banner').classList.toggle('is-warning', offline || waiting);
   $('banner-spinner').hidden = offline || waiting;
   $('cancel').hidden = offline || !request;
   if (offline) {
-    $('banner-title').textContent = t().offline;
-    $('banner-detail').textContent = t().offlineText;
+    $('banner-title').textContent = byMode('offline');
+    $('banner-detail').textContent = byMode('offlineText');
   } else if (request) {
     const slow = request.seconds > SLOW_SECONDS[request.action];
     $('banner-title').textContent = waiting ? t().queuedTitle : `${request.progress ?? t().doing[request.action]} - ${t().seconds(request.seconds)}`;
-    $('banner-detail').textContent = waiting ? t().queued : slow ? t().slow : t().usual[request.action];
+    $('banner-detail').textContent = waiting ? t().queued : slow ? byMode('slow') : t().usual[request.action];
   }
-  for (const b of document.querySelectorAll('.needs-claude')) b.disabled = offline || Boolean(request);
+  for (const b of document.querySelectorAll('.needs-claude')) b.disabled = offline || needsKey() || Boolean(request);
   $('example').disabled = offline;
+  $('key-form').hidden = !needsKey();
+  $('key-send').disabled = offline;
+  $('forget-key').hidden = offline || state.mode !== 'api' || !state.hasKey;
+  $('cost').hidden = !state.cost.total;
+  $('cost').textContent = t().cost(money(state.cost.last), money(state.cost.total));
 }
 
 /** Rebuilds a list only when its content changed, so focus and scrolling stay. */
@@ -217,7 +283,7 @@ function fill(node, key, build) {
 }
 
 function renderLog(node, messages) {
-  const added = fill(node, messages.map((m) => m.id), () => messages.map((m) => el('li', m.code ? t()[m.text] : m.text, `from-${m.from}`)));
+  const added = fill(node, messages.map((m) => m.id), () => messages.map((m) => el('li', m.code ? [t().problems[m.text] ?? t().problems.failed, m.detail].filter(Boolean).join(' ') : m.text, `from-${m.from}`)));
   if (added) node.lastElementChild?.scrollIntoView({ block: 'nearest' });
 }
 
@@ -241,6 +307,7 @@ function renderHome() {
 function renderProposal() {
   const { proposal } = state;
   if (!proposal) return;
+  renderLog($('proposal-log'), state.messages.filter((m) => !m.slug).slice(-3));
   $('proposal-title').textContent = proposal.title;
   fill($('proposal-screens'), proposal.id, () => proposal.screens.map((s) => {
     const versions = el('div', undefined, 'versions');
@@ -397,6 +464,13 @@ $('change').addEventListener('submit', (event) => {
     $('change-text').value = '';
   });
 });
+$('key-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const key = $('key').value;
+  $('key').value = '';
+  act(() => call('/api/key', { key }));
+});
+$('forget-key').addEventListener('click', () => act(() => call('/api/forget-key', {})));
 $('example').addEventListener('click', () => act(async () => openMockup((await call('/api/example', { language })).slug)));
 $('cancel').addEventListener('click', () => act(() => call('/api/cancel', {})));
 $('home').addEventListener('click', () => show('home'));

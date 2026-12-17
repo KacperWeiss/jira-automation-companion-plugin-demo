@@ -1,7 +1,7 @@
 {
   "name": "jira-companion-demo",
   "displayName": "Jira Companion - DEMO",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "DEMO of Jira Automation Companion: turns a description of an app into clickable screen mockups. No Jira account needed. The full version plans, writes and tracks the work in Jira and Confluence.",
   "author": { "name": "Kacper Weiss" },
   "license": "LicenseRef-Proprietary",

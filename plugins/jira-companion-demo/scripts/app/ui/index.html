@@ -10,6 +10,8 @@
 <header class="top">
   <span class="brand">Jira Companion <span class="demo">DEMO</span></span>
   <button type="button" id="home" data-t="toStart" hidden></button>
+  <span class="cost" id="cost" hidden></span>
+  <button type="button" class="quiet" id="forget-key" data-t="forgetKey" hidden></button>
   <span class="status" id="status" role="status"><span class="dot"></span><span id="status-text"></span></span>
   <span class="languages" role="group" aria-label="Language / Język">
     <button type="button" data-language="en">EN</button>
@@ -29,6 +31,16 @@
     <h1 data-t="homeTitle"></h1>
     <p class="lead" data-t="homeLead"></p>
     <button type="button" id="to-proposal" data-t="toProposal" hidden></button>
+    <form class="card" id="key-form" hidden>
+      <h2 data-t="keyTitle"></h2>
+      <p data-t="keyText"></p>
+      <label for="key" data-t="keyLabel"></label>
+      <div class="inline">
+        <input id="key" type="password" maxlength="300" required autocomplete="off" spellcheck="false">
+        <button type="submit" class="primary" id="key-send" data-t="useKey"></button>
+      </div>
+      <p class="hint"><span data-t="keySafe"></span> <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer" data-t="keyWhere"></a></p>
+    </form>
     <div class="columns">
       <form class="card" id="describe">
         <h2 data-t="describeTitle"></h2>
@@ -60,6 +72,7 @@
       <h2 data-t="assumptionsTitle"></h2>
       <ul id="assumptions-list"></ul>
     </div>
+    <ol class="log" id="proposal-log"></ol>
     <div class="decide">
       <button type="button" class="primary needs-claude" id="build" data-t="build"></button>
       <form id="revise">

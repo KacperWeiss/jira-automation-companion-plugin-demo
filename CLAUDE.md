@@ -13,6 +13,10 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
   `wait.mjs` (ends when the user asks for something, which wakes Claude Code up), `ui/` (text only as
   text, never HTML; every text in EN and PL). The window sends an action and the user's words, never
   a prompt: the rules live in `skills/app`.
+- `scripts/app/start.mjs` + `scripts/api/` - the same window without Claude Code, started by the files in
+  the repo root: `client.mjs` (Claude API over HTTPS, prices), `worker.mjs` (does the requests; takes
+  the document rules from `agents/mockup-builder.md`). The user's key stays in memory: never in a
+  file, a log, an answer to the window or a child process. Tests use `tests/helpers/fake-api.mjs`.
 - `scripts/mcp/server.mjs`, `scripts/hooks/session-start.mjs`, `skills/`, `agents/`, `examples/`.
 
 ## Rules
