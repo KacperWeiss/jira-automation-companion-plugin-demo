@@ -1,0 +1,20 @@
+# Jira Automation Companion - DEMO: repo guide
+
+Public demo of a private project: one Claude Code plugin (`plugins/jira-companion-demo`) in its own
+marketplace (`.claude-plugin/marketplace.json`). Readers are recruiters and clients, often not
+technical: plain language everywhere a user looks, and the word DEMO in every name they see.
+
+- `scripts/lib/mockup-{schema,html,csp}.mjs` - the engine: a strict format, a validator and an HTML
+  generator. The model writes data, never HTML; text is always escaped.
+- `scripts/lib/store.mjs` - the demo's folder (`~/jira-companion-demo`, or `JCA_DEMO_HOME`).
+- `scripts/lib/tools.mjs` - the tools, shared by everything that lets a model work on a mockup.
+- `scripts/mcp/server.mjs`, `scripts/hooks/session-start.mjs`, `skills/`, `agents/`, `examples/`.
+
+## Rules
+
+- Never commit real Jira or Confluence addresses, e-mails, tokens or customer data. Examples are
+  invented. Contact for readers is LinkedIn, never an e-mail address.
+- Plain Node ESM, no npm dependencies, Node 18+, Windows, macOS and Linux.
+- Only what runs for the user goes into `plugins/`; tests and helpers stay in `tests/`.
+- `npm test` (Node 22+) and `claude plugin validate .` before every commit; behaviour changes come
+  with a test. Bump `version` in `plugin.json` on every release.
