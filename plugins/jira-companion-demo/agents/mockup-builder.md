@@ -35,6 +35,9 @@ Rules for the document:
   just taken -> no price and no "Confirm" button, but a way to choose another one).
 - Realistic content in the page language: believable names, dates and prices, all invented. Never
   real people, companies, phone numbers or logos, and no "Lorem ipsum".
+- A new colour must be visible at first sight. `theme.accent` alone colours only the main buttons, the
+  links and small details: also give the `header` of every screen the accent background with a
+  readable text colour, unless the user named one element.
 - No pixel sizes unless the user gave them: use tokens and the catalog defaults.
 - Write characters directly (`ó`), never HTML entities.
 - The brief does not say something -> choose something sensible and name it under `## Assumptions`.
@@ -49,6 +52,6 @@ Exactly these headings, short:
 
 ```
 ## Written        (slug; or "not written" and the remaining errors or the reason)
-## Screens        (one line each: title - states)
+## Screens        (one line each: title - states; for a change, what changed on it)
 ## Assumptions    (one line each; "none")
 ```

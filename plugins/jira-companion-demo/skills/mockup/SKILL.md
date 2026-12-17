@@ -66,7 +66,7 @@ Name the assumptions the builder made. Then ask what to change, with one concret
 
 ## 5. Changes
 
-Each request -> the builder with `mode: change`, the slug, the language, the current screens and the
+A question about the mockup -> answer it (`mockup_read`), change nothing. Each request for a change -> the builder with `mode: change`, the slug, the language, the current screens and the
 request verbatim. New or removed screens -> show the new list first (step 2). Check as in step 3 and
 say that refreshing the page shows the change.
 
