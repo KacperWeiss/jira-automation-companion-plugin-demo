@@ -1,0 +1,1410 @@
+{
+  "version": 1,
+  "title": "Salon fryzjerski - umawianie wizyty",
+  "language": "pl",
+  "theme": {
+    "accent": "#0f766e",
+    "radius": "m"
+  },
+  "screens": [
+    {
+      "id": "services",
+      "title": "Wybór usługi",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Usługa",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Fryzjer",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Termin",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Twoje dane",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 0
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Co możemy dla Ciebie zrobić?"
+              },
+              {
+                "type": "text",
+                "variant": "muted",
+                "text": "Wybierz usługę. Później możesz ją zmienić."
+              },
+              {
+                "type": "grid",
+                "id": "services-list",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "title": "Strzyżenie damskie",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "60 min - mycie, cięcie i modelowanie"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 120 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Strzyżenie męskie",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "30 min - maszynka i nożyczki"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 70 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Koloryzacja",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "120 min - jeden kolor, ze strzyżeniem"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 280 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Strzyżenie dziecięce",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "30 min - do 12 lat"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 50 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Pielęgnacja brody",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "20 min - modelowanie i olejek"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 40 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Fryzura wieczorowa",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "75 min - na wesele lub przyjęcie"
+                      },
+                      {
+                        "type": "text",
+                        "text": "od 180 zł",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Lista usług"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Zapisy online wyłączone",
+          "replace": {
+            "services-list": {
+              "type": "empty",
+              "title": "Zapisy online są dziś wyłączone",
+              "text": "Zadzwoń: 555 010 200, a znajdziemy dla Ciebie termin."
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Wczytywanie usług",
+          "replace": {
+            "services-list": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Problem z połączeniem",
+          "replace": {
+            "services-list": {
+              "type": "error",
+              "title": "Coś poszło nie tak",
+              "text": "Nie udało się wczytać usług.",
+              "action": "Spróbuj ponownie"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stylists",
+      "title": "Wybór fryzjera",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Usługa",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Fryzjer",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Termin",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Twoje dane",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 1
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Kto ma się Tobą zająć?"
+              },
+              {
+                "type": "grid",
+                "id": "stylists-list",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Zdjęcie: Dowolny fryzjer"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Dowolny fryzjer"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Najwcześniejszy wolny termin"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Najbliżej: dziś 15:30",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Zdjęcie: Maja"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Maja"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Strzyżenie i koloryzacja, 8 lat doświadczenia"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Najbliżej: jutro 9:00",
+                        "tone": "accent"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Zdjęcie: Oskar"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Oskar"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Strzyżenie męskie i brody"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Najbliżej: dziś 15:30",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Zdjęcie: Lena"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Lena"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Fryzury wieczorowe"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Najbliżej: piątek 11:00",
+                        "tone": "neutral"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Wybierz",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Fryzjerzy"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Nikt nie wykonuje usługi",
+          "replace": {
+            "stylists-list": {
+              "type": "empty",
+              "title": "W tym tygodniu nikt nie wykonuje tej usługi",
+              "text": "Wybierz inną usługę albo wróć w poniedziałek.",
+              "action": "Wybierz inną usługę"
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Wczytywanie fryzjerów",
+          "replace": {
+            "stylists-list": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Problem z połączeniem",
+          "replace": {
+            "stylists-list": {
+              "type": "error",
+              "title": "Coś poszło nie tak",
+              "text": "Nie udało się wczytać listy fryzjerów.",
+              "action": "Spróbuj ponownie"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "times",
+      "title": "Wybór terminu",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Usługa",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Fryzjer",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Termin",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Twoje dane",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 2
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Kiedy chcesz przyjść?"
+              },
+              {
+                "type": "tabs",
+                "items": [
+                  {
+                    "label": "pon. 12"
+                  },
+                  {
+                    "label": "wt. 13"
+                  },
+                  {
+                    "label": "śr. 14"
+                  },
+                  {
+                    "label": "czw. 15",
+                    "to": {
+                      "screen": "times",
+                      "state": "empty"
+                    }
+                  },
+                  {
+                    "label": "pt. 16"
+                  }
+                ],
+                "active": 2
+              },
+              {
+                "type": "stack",
+                "id": "slots",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Rano"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "9:00",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "9:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "10:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "11:00",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "11:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Po południu"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "13:00",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "14:30",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "15:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "16:00",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "variant": "small",
+                    "text": "Wyszarzone godziny są już zajęte."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Wolne terminy"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Brak wolnych terminów",
+          "replace": {
+            "slots": {
+              "type": "empty",
+              "title": "Brak wolnych terminów tego dnia",
+              "text": "Najbliższy wolny termin u Mai jest w piątek o 11:00.",
+              "action": "Pokaż piątek"
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Sprawdzanie kalendarza",
+          "replace": {
+            "slots": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Problem z połączeniem",
+          "replace": {
+            "slots": {
+              "type": "error",
+              "title": "Coś poszło nie tak",
+              "text": "Nie udało się wczytać kalendarza.",
+              "action": "Spróbuj ponownie"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Twoje dane",
+      "notApplicable": {
+        "empty": "formularz jest zawsze widoczny",
+        "loading": "formularz nie wczytuje danych",
+        "error": "błędy są widoczne przy polach"
+      },
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Usługa",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Fryzjer",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Termin",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Twoje dane",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 3
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Już prawie gotowe"
+              },
+              {
+                "type": "grid",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "form",
+                    "title": "Dane kontaktowe",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Imię",
+                        "value": "Anna",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Telefon",
+                        "required": true,
+                        "placeholder": "555 010 200"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Uwagi dla fryzjera (opcjonalnie)",
+                        "placeholder": "np. długie włosy, wrażliwa skóra"
+                      },
+                      {
+                        "type": "choice",
+                        "variant": "checkbox",
+                        "checked": true,
+                        "label": "Przypomnij mi SMS-em dzień wcześniej"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Umów wizytę",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "confirmation"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "summary",
+                    "title": "Twoja wizyta",
+                    "children": [
+                      {
+                        "type": "list",
+                        "items": [
+                          {
+                            "label": "Strzyżenie damskie",
+                            "meta": "60 min"
+                          },
+                          {
+                            "label": "Maja",
+                            "meta": "fryzjerka"
+                          },
+                          {
+                            "label": "środa, 14 maja",
+                            "meta": "10:30"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Cena: od 120 zł",
+                        "style": {
+                          "fontWeight": "bold"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "variant": "small",
+                        "text": "Płatność w salonie."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Formularz"
+        },
+        {
+          "id": "wrong-phone",
+          "kind": "custom",
+          "title": "Błędny numer telefonu",
+          "replace": {
+            "form": {
+              "type": "card",
+              "id": "form",
+              "title": "Dane kontaktowe",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "Imię",
+                  "value": "Anna",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "label": "Telefon",
+                  "required": true,
+                  "value": "555 01",
+                  "error": "Numer jest za krótki. Potrzebujemy go, żeby potwierdzić wizytę."
+                },
+                {
+                  "type": "textarea",
+                  "label": "Uwagi dla fryzjera (opcjonalnie)",
+                  "placeholder": "np. długie włosy, wrażliwa skóra"
+                },
+                {
+                  "type": "choice",
+                  "variant": "checkbox",
+                  "checked": true,
+                  "label": "Przypomnij mi SMS-em dzień wcześniej"
+                },
+                {
+                  "type": "button",
+                  "label": "Umów wizytę",
+                  "variant": "primary",
+                  "to": {
+                    "screen": "confirmation"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation",
+      "title": "Potwierdzenie",
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "alert",
+                "tone": "success",
+                "text": "Wizyta umówiona. Wysłaliśmy Ci SMS z potwierdzeniem."
+              },
+              {
+                "type": "card",
+                "title": "Do zobaczenia w środę, 14 maja o 10:30",
+                "children": [
+                  {
+                    "type": "text",
+                    "variant": "body",
+                    "text": "Strzyżenie damskie, Maja, około 60 minut"
+                  },
+                  {
+                    "type": "text",
+                    "variant": "muted",
+                    "text": "Studio Nożyczki, ul. Przykładowa 12"
+                  },
+                  {
+                    "type": "image",
+                    "label": "Mapa dojazdu"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "Moje wizyty",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "my-visits"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Dodaj do kalendarza",
+                        "variant": "secondary"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Wizyta umówiona"
+        }
+      ]
+    },
+    {
+      "id": "my-visits",
+      "title": "Moje wizyty",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Studio Nożyczki",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Umów wizytę",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "Moje wizyty",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 1
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "content",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Moje wizyty"
+              },
+              {
+                "type": "stack",
+                "id": "visits",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "title": "środa, 14 maja, 10:30",
+                    "children": [
+                      {
+                        "type": "badge",
+                        "label": "Potwierdzona",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "body",
+                        "text": "Strzyżenie damskie, Maja, 60 min"
+                      },
+                      {
+                        "type": "stack",
+                        "style": {
+                          "direction": "row",
+                          "gap": "s",
+                          "wrap": true,
+                          "alignItems": "center"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "label": "Zmień termin",
+                            "variant": "secondary",
+                            "to": {
+                              "screen": "times"
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Odwołaj",
+                            "variant": "danger",
+                            "to": {
+                              "screen": "my-visits",
+                              "state": "cancel"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "heading",
+                    "level": 2,
+                    "text": "Poprzednie wizyty"
+                  },
+                  {
+                    "type": "table",
+                    "columns": [
+                      "Data",
+                      "Usługa",
+                      "Fryzjer",
+                      "Cena"
+                    ],
+                    "rows": [
+                      [
+                        "2 kwietnia",
+                        "Koloryzacja",
+                        "Maja",
+                        "280 zł"
+                      ],
+                      [
+                        "19 lutego",
+                        "Strzyżenie damskie",
+                        "Maja",
+                        "120 zł"
+                      ],
+                      [
+                        "8 stycznia",
+                        "Fryzura wieczorowa",
+                        "Lena",
+                        "180 zł"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Nadchodzące i poprzednie"
+        },
+        {
+          "id": "cancel",
+          "kind": "custom",
+          "title": "Odwołać wizytę?",
+          "replace": {
+            "visits": {
+              "type": "modal",
+              "title": "Odwołać wizytę 14 maja?",
+              "children": [
+                {
+                  "type": "text",
+                  "variant": "body",
+                  "text": "Wizytę można odwołać bezpłatnie do 24 godzin przed terminem."
+                },
+                {
+                  "type": "stack",
+                  "style": {
+                    "direction": "row",
+                    "gap": "s",
+                    "wrap": true,
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "button",
+                      "label": "Odwołaj wizytę",
+                      "variant": "danger",
+                      "to": {
+                        "screen": "my-visits",
+                        "state": "empty"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "label": "Zostaw",
+                      "variant": "secondary",
+                      "to": {
+                        "screen": "my-visits"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Brak wizyt",
+          "replace": {
+            "visits": {
+              "type": "stack",
+              "style": {
+                "gap": "m"
+              },
+              "children": [
+                {
+                  "type": "empty",
+                  "title": "Nie masz żadnych wizyt",
+                  "text": "Umów się, to zajmie około minuty."
+                },
+                {
+                  "type": "button",
+                  "label": "Umów wizytę",
+                  "variant": "primary",
+                  "to": {
+                    "screen": "services"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Wczytywanie wizyt",
+          "replace": {
+            "visits": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Problem z połączeniem",
+          "replace": {
+            "visits": {
+              "type": "error",
+              "title": "Coś poszło nie tak",
+              "text": "Nie udało się wczytać wizyt.",
+              "action": "Spróbuj ponownie"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

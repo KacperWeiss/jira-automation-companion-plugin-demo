@@ -1,0 +1,1410 @@
+{
+  "version": 1,
+  "title": "Hair salon - booking a visit",
+  "language": "en",
+  "theme": {
+    "accent": "#0f766e",
+    "radius": "m"
+  },
+  "screens": [
+    {
+      "id": "services",
+      "title": "Choose a service",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Service",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Stylist",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Time",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Your details",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 0
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "What can we do for you?"
+              },
+              {
+                "type": "text",
+                "variant": "muted",
+                "text": "Choose a service. You can change it later."
+              },
+              {
+                "type": "grid",
+                "id": "services-list",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "title": "Women's haircut",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "60 min - wash, cut and styling"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $60",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Men's haircut",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "30 min - clippers and scissors"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $35",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Colouring",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "120 min - one colour, with a cut"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $140",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Children's haircut",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "30 min - up to 12 years"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $25",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Beard trim",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "20 min - shaping and oil"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $20",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "title": "Evening hairstyle",
+                    "children": [
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "75 min - for a wedding or a party"
+                      },
+                      {
+                        "type": "text",
+                        "text": "from $90",
+                        "style": {
+                          "fontWeight": "bold",
+                          "fontSize": "l"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "stylists"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "List of services"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Online booking closed",
+          "replace": {
+            "services-list": {
+              "type": "empty",
+              "title": "Online booking is closed today",
+              "text": "Call us at 555 010 200 and we will find a time for you."
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Loading the services",
+          "replace": {
+            "services-list": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Connection problem",
+          "replace": {
+            "services-list": {
+              "type": "error",
+              "title": "Something went wrong",
+              "text": "The services could not be loaded.",
+              "action": "Try again"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stylists",
+      "title": "Choose a stylist",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Service",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Stylist",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Time",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Your details",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 1
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Who should do your hair?"
+              },
+              {
+                "type": "grid",
+                "id": "stylists-list",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Photo: Any stylist"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Any stylist"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "The earliest free time"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Earliest: today 15:30",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Photo: Maja"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Maja"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Cuts and colouring, 8 years of experience"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Earliest: tomorrow 9:00",
+                        "tone": "accent"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Photo: Oskar"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Oskar"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Men's cuts and beards"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Earliest: today 15:30",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "children": [
+                      {
+                        "type": "image",
+                        "label": "Photo: Lena"
+                      },
+                      {
+                        "type": "heading",
+                        "level": 3,
+                        "text": "Lena"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "muted",
+                        "text": "Evening hairstyles"
+                      },
+                      {
+                        "type": "badge",
+                        "label": "Earliest: Friday 11:00",
+                        "tone": "neutral"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Choose",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "times"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Stylists"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "Nobody offers this service",
+          "replace": {
+            "stylists-list": {
+              "type": "empty",
+              "title": "Nobody does this service this week",
+              "text": "Choose another service or come back on Monday.",
+              "action": "Choose another service"
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Loading the stylists",
+          "replace": {
+            "stylists-list": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Connection problem",
+          "replace": {
+            "stylists-list": {
+              "type": "error",
+              "title": "Something went wrong",
+              "text": "The stylists could not be loaded.",
+              "action": "Try again"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "times",
+      "title": "Choose a time",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Service",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Stylist",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Time",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Your details",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 2
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "When would you like to come?"
+              },
+              {
+                "type": "tabs",
+                "items": [
+                  {
+                    "label": "Mon 12"
+                  },
+                  {
+                    "label": "Tue 13"
+                  },
+                  {
+                    "label": "Wed 14"
+                  },
+                  {
+                    "label": "Thu 15",
+                    "to": {
+                      "screen": "times",
+                      "state": "empty"
+                    }
+                  },
+                  {
+                    "label": "Fri 16"
+                  }
+                ],
+                "active": 2
+              },
+              {
+                "type": "stack",
+                "id": "slots",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Morning"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "9:00",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "9:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "10:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "11:00",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "11:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Afternoon"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "13:00",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "14:30",
+                        "variant": "secondary",
+                        "disabled": true
+                      },
+                      {
+                        "type": "button",
+                        "label": "15:30",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "16:00",
+                        "variant": "secondary",
+                        "to": {
+                          "screen": "details"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "variant": "small",
+                    "text": "Greyed-out times are already taken."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Free times"
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "No free times",
+          "replace": {
+            "slots": {
+              "type": "empty",
+              "title": "No free times on this day",
+              "text": "The next free time with Maja is on Friday at 11:00.",
+              "action": "Show Friday"
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Checking the calendar",
+          "replace": {
+            "slots": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Connection problem",
+          "replace": {
+            "slots": {
+              "type": "error",
+              "title": "Something went wrong",
+              "text": "The calendar could not be loaded.",
+              "action": "Try again"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "title": "Your details",
+      "notApplicable": {
+        "empty": "the form is always shown",
+        "loading": "the form needs no data",
+        "error": "mistakes are shown next to the fields"
+      },
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "breadcrumbs",
+                "items": [
+                  {
+                    "label": "1. Service",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "2. Stylist",
+                    "to": {
+                      "screen": "stylists"
+                    }
+                  },
+                  {
+                    "label": "3. Time",
+                    "to": {
+                      "screen": "times"
+                    }
+                  },
+                  {
+                    "label": "4. Your details",
+                    "to": {
+                      "screen": "details"
+                    }
+                  }
+                ],
+                "active": 3
+              },
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "Almost done"
+              },
+              {
+                "type": "grid",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "id": "form",
+                    "title": "Contact details",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "First name",
+                        "value": "Anna",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Phone",
+                        "required": true,
+                        "placeholder": "555 010 200"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Note for the stylist (optional)",
+                        "placeholder": "e.g. long hair, sensitive skin"
+                      },
+                      {
+                        "type": "choice",
+                        "variant": "checkbox",
+                        "checked": true,
+                        "label": "Remind me by text message the day before"
+                      },
+                      {
+                        "type": "button",
+                        "label": "Book the visit",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "confirmation"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "card",
+                    "id": "summary",
+                    "title": "Your visit",
+                    "children": [
+                      {
+                        "type": "list",
+                        "items": [
+                          {
+                            "label": "Women's haircut",
+                            "meta": "60 min"
+                          },
+                          {
+                            "label": "Maja",
+                            "meta": "stylist"
+                          },
+                          {
+                            "label": "Wednesday, 14 May",
+                            "meta": "10:30"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": "Price: from $60",
+                        "style": {
+                          "fontWeight": "bold"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "variant": "small",
+                        "text": "You pay at the salon."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Form"
+        },
+        {
+          "id": "wrong-phone",
+          "kind": "custom",
+          "title": "Wrong phone number",
+          "replace": {
+            "form": {
+              "type": "card",
+              "id": "form",
+              "title": "Contact details",
+              "children": [
+                {
+                  "type": "input",
+                  "label": "First name",
+                  "value": "Anna",
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "label": "Phone",
+                  "required": true,
+                  "value": "555 01",
+                  "error": "This number is too short. We need it to confirm the visit."
+                },
+                {
+                  "type": "textarea",
+                  "label": "Note for the stylist (optional)",
+                  "placeholder": "e.g. long hair, sensitive skin"
+                },
+                {
+                  "type": "choice",
+                  "variant": "checkbox",
+                  "checked": true,
+                  "label": "Remind me by text message the day before"
+                },
+                {
+                  "type": "button",
+                  "label": "Book the visit",
+                  "variant": "primary",
+                  "to": {
+                    "screen": "confirmation"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "confirmation",
+      "title": "Confirmation",
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 0
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "alert",
+                "tone": "success",
+                "text": "Your visit is booked. We have sent you a text message."
+              },
+              {
+                "type": "card",
+                "title": "See you on Wednesday, 14 May at 10:30",
+                "children": [
+                  {
+                    "type": "text",
+                    "variant": "body",
+                    "text": "Women's haircut with Maja, about 60 minutes"
+                  },
+                  {
+                    "type": "text",
+                    "variant": "muted",
+                    "text": "Scissors Studio, 12 Example Street"
+                  },
+                  {
+                    "type": "image",
+                    "label": "Map"
+                  },
+                  {
+                    "type": "stack",
+                    "style": {
+                      "direction": "row",
+                      "gap": "s",
+                      "wrap": true,
+                      "alignItems": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "button",
+                        "label": "My visits",
+                        "variant": "primary",
+                        "to": {
+                          "screen": "my-visits"
+                        }
+                      },
+                      {
+                        "type": "button",
+                        "label": "Add to calendar",
+                        "variant": "secondary"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Visit booked"
+        }
+      ]
+    },
+    {
+      "id": "my-visits",
+      "title": "My visits",
+      "data": true,
+      "root": {
+        "type": "stack",
+        "id": "page",
+        "style": {
+          "gap": "l"
+        },
+        "children": [
+          {
+            "type": "header",
+            "title": "Scissors Studio",
+            "children": [
+              {
+                "type": "nav",
+                "items": [
+                  {
+                    "label": "Book a visit",
+                    "to": {
+                      "screen": "services"
+                    }
+                  },
+                  {
+                    "label": "My visits",
+                    "to": {
+                      "screen": "my-visits"
+                    }
+                  }
+                ],
+                "active": 1
+              }
+            ]
+          },
+          {
+            "type": "section",
+            "id": "content",
+            "style": {
+              "padding": "l",
+              "gap": "m"
+            },
+            "children": [
+              {
+                "type": "heading",
+                "level": 1,
+                "text": "My visits"
+              },
+              {
+                "type": "stack",
+                "id": "visits",
+                "style": {
+                  "gap": "m"
+                },
+                "children": [
+                  {
+                    "type": "card",
+                    "title": "Wednesday, 14 May, 10:30",
+                    "children": [
+                      {
+                        "type": "badge",
+                        "label": "Confirmed",
+                        "tone": "success"
+                      },
+                      {
+                        "type": "text",
+                        "variant": "body",
+                        "text": "Women's haircut with Maja, 60 min"
+                      },
+                      {
+                        "type": "stack",
+                        "style": {
+                          "direction": "row",
+                          "gap": "s",
+                          "wrap": true,
+                          "alignItems": "center"
+                        },
+                        "children": [
+                          {
+                            "type": "button",
+                            "label": "Change the time",
+                            "variant": "secondary",
+                            "to": {
+                              "screen": "times"
+                            }
+                          },
+                          {
+                            "type": "button",
+                            "label": "Cancel",
+                            "variant": "danger",
+                            "to": {
+                              "screen": "my-visits",
+                              "state": "cancel"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "heading",
+                    "level": 2,
+                    "text": "Past visits"
+                  },
+                  {
+                    "type": "table",
+                    "columns": [
+                      "Date",
+                      "Service",
+                      "Stylist",
+                      "Price"
+                    ],
+                    "rows": [
+                      [
+                        "2 April",
+                        "Colouring",
+                        "Maja",
+                        "$140"
+                      ],
+                      [
+                        "19 February",
+                        "Women's haircut",
+                        "Maja",
+                        "$60"
+                      ],
+                      [
+                        "8 January",
+                        "Evening hairstyle",
+                        "Lena",
+                        "$90"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "states": [
+        {
+          "id": "default",
+          "kind": "default",
+          "title": "Upcoming and past"
+        },
+        {
+          "id": "cancel",
+          "kind": "custom",
+          "title": "Cancel a visit?",
+          "replace": {
+            "visits": {
+              "type": "modal",
+              "title": "Cancel the visit on 14 May?",
+              "children": [
+                {
+                  "type": "text",
+                  "variant": "body",
+                  "text": "You can cancel free of charge until 24 hours before the visit."
+                },
+                {
+                  "type": "stack",
+                  "style": {
+                    "direction": "row",
+                    "gap": "s",
+                    "wrap": true,
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "type": "button",
+                      "label": "Cancel the visit",
+                      "variant": "danger",
+                      "to": {
+                        "screen": "my-visits",
+                        "state": "empty"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "label": "Keep it",
+                      "variant": "secondary",
+                      "to": {
+                        "screen": "my-visits"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "empty",
+          "kind": "empty",
+          "title": "No visits yet",
+          "replace": {
+            "visits": {
+              "type": "stack",
+              "style": {
+                "gap": "m"
+              },
+              "children": [
+                {
+                  "type": "empty",
+                  "title": "You have no visits",
+                  "text": "Book one, it takes about a minute."
+                },
+                {
+                  "type": "button",
+                  "label": "Book a visit",
+                  "variant": "primary",
+                  "to": {
+                    "screen": "services"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "loading",
+          "kind": "loading",
+          "title": "Loading your visits",
+          "replace": {
+            "visits": {
+              "type": "loading",
+              "variant": "skeleton",
+              "lines": 6
+            }
+          }
+        },
+        {
+          "id": "error",
+          "kind": "error",
+          "title": "Connection problem",
+          "replace": {
+            "visits": {
+              "type": "error",
+              "title": "Something went wrong",
+              "text": "Your visits could not be loaded.",
+              "action": "Try again"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

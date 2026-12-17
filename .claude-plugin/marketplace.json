@@ -1,0 +1,16 @@
+{
+  "name": "jira-automation-companion-demo",
+  "owner": { "name": "Kacper Weiss" },
+  "metadata": {
+    "description": "DEMO marketplace of Jira Automation Companion: one workflow of the full version to try out.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "jira-companion-demo",
+      "source": "./plugins/jira-companion-demo",
+      "description": "DEMO: turns a description of an app into clickable screen mockups. No Jira account needed.",
+      "category": "productivity"
+    }
+  ]
+}
