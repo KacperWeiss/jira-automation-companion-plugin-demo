@@ -6,29 +6,12 @@
 Describe an app in plain words and get a mockup you can click through: screens for computer and
 phone, including the situations people usually forget, such as "no free times".
 
-There are two ways to try it. Neither needs a Jira account.
+There are two ways to try it. Neither needs a Jira account. The demo was tested on Windows.
 
 | | You need | Who pays for Claude |
 | --- | --- | --- |
-| [Without Claude Code](#try-it-without-claude-code) | Node.js; an API key only for new mockups | your Claude Console account |
 | [In Claude Code](#try-it-in-claude-code) | Node.js and Claude Code | your Claude Code plan |
-
-## Try it without Claude Code
-
-1. Install [Node.js](https://nodejs.org) 18 or newer.
-2. Download this repository (**Code > Download ZIP**) and extract it.
-3. Start the demo from the extracted folder:
-   - Windows: double-click **Start demo - Windows**. If Windows warns about an unknown file, choose
-     **More info > Run anyway**.
-   - macOS: right-click **Start demo - macOS** and choose **Open**. If macOS blocks it, allow it in
-     **System Settings > Privacy & Security**.
-   - Linux: run `sh start-demo-linux.sh`.
-
-The finished example opens without a key. To make your own mockup, paste a
-[Claude API key](https://platform.claude.com/settings/keys) into the window. The window shows about
-how much each request cost. The key stays in the program's memory until you close the window: it is
-never saved, and it is sent only to Anthropic. You can also set it in the environment variable
-`JCA_DEMO_API_KEY` before you start the demo.
+| [Without Claude Code](#try-it-without-claude-code-experimental) (experimental) | Windows and Node.js; an API key only for new mockups | your Claude Console account |
 
 ## Try it in Claude Code
 
@@ -52,7 +35,26 @@ You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org
 
 Keep the terminal open while you use the window: Claude works there, and the window shows the result.
 
-In both cases your mockups are saved in the `jira-companion-demo` folder in your home folder.
+## Try it without Claude Code (experimental)
+
+1. Install [Node.js](https://nodejs.org) 18 or newer.
+2. Download this repository (**Code > Download ZIP**) and extract it.
+3. In the extracted folder, double-click **Start demo - Windows**. If Windows warns about an unknown
+   file, choose **More info > Run anyway**.
+
+The finished example opens without a key.
+
+**Making your own mockup with an API key is experimental:** it was tested only with simulated answers
+from Claude, not yet with a real key. To try it, paste a
+[Claude API key](https://platform.claude.com/settings/keys) into the window. The window shows about
+how much each request cost. The key stays in the program's memory until you close the window: it is
+never saved, and it is sent only to Anthropic. You can also set it in the environment variable
+`JCA_DEMO_API_KEY` before you start the demo.
+
+## Where your mockups are
+
+Both ways save them in the `jira-companion-demo` folder in your home folder, so a mockup made in one
+also opens in the other.
 
 ## What the full version already does
 
@@ -72,7 +74,7 @@ This list is only about the demo, not about the full version.
 
 - [x] Clickable mockups in Claude Code
 - [x] An app window, so you do not have to type commands
-- [x] The app without Claude Code, with your own API key
+- [x] The app without Claude Code, with your own API key (experimental)
 - [ ] A mockup from a Jira issue
 - [ ] An example specification, as the full version writes it in Confluence
 - [ ] A live example online, and a tour of everything the full version can do

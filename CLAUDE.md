@@ -13,8 +13,8 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
   `wait.mjs` (ends when the user asks for something, which wakes Claude Code up), `ui/` (text only as
   text, never HTML; every text in EN and PL). The window sends an action and the user's words, never
   a prompt: the rules live in `skills/app`.
-- `scripts/app/start.mjs` + `scripts/api/` - the same window without Claude Code, started by the files in
-  the repo root: `client.mjs` (Claude API over HTTPS, prices), `worker.mjs` (does the requests; takes
+- `scripts/app/start.mjs` + `scripts/api/` - the same window without Claude Code, started by
+  `Start demo - Windows.cmd`; experimental, never run with a real key: `client.mjs` (Claude API over HTTPS, prices), `worker.mjs` (does the requests; takes
   the document rules from `agents/mockup-builder.md`). The user's key stays in memory: never in a
   file, a log, an answer to the window or a child process. Tests use `tests/helpers/fake-api.mjs`.
 - `scripts/mcp/server.mjs`, `scripts/hooks/session-start.mjs`, `skills/`, `agents/`, `examples/`.
@@ -23,7 +23,8 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
 
 - Never commit real Jira or Confluence addresses, e-mails, tokens or customer data. Examples are
   invented. Contact for readers is LinkedIn, never an e-mail address.
-- Plain Node ESM, no npm dependencies, Node 18+, Windows, macOS and Linux.
+- Plain Node ESM, no npm dependencies, Node 18+. Tested on Windows only: the README promises nothing for macOS
+  and Linux, but new code should not rule them out.
 - Only what runs for the user goes into `plugins/`; tests and helpers stay in `tests/`.
 - `npm test` (Node 22+) and `claude plugin validate .` before every commit; behaviour changes come
   with a test. Bump `version` in `plugin.json` on every release.

@@ -205,7 +205,7 @@ test('start.mjs: opens the window, keeps the key to itself, ends when the window
   assert.equal(fs.existsSync(path.join(home, 'app')), false, 'no session file');
 });
 
-test('the rules come from the builder agent; every problem has a text; the starters point at the program', () => {
+test('the rules come from the builder agent; every problem has a text; the starter points at the program', () => {
   assert.match(documentRules(), /A new colour must be visible/);
   assert.throws(() => documentRules('nothing'));
   const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
@@ -214,9 +214,6 @@ test('the rules come from the builder agent; every problem has a text; the start
   assert.ok(codes.length > 8);
   const { problems } = new Function(`${ui.slice(ui.indexOf('const TEXT'), ui.indexOf('const SLOW_SECONDS'))}; return TEXT.en;`)();
   for (const code of [...codes, 'cancelled', 'unanswered', 'failed']) assert.equal(typeof problems[code], 'string', code);
-  for (const name of ['Start demo - Windows.cmd', 'Start demo - macOS.command', 'start-demo-linux.sh']) {
-    const text = read(REPO_ROOT, name);
-    const target = /plugins[\\/]jira-companion-demo[\\/]scripts[\\/]app[\\/]start\.mjs/.exec(text)[0];
-    assert.ok(fs.existsSync(path.join(REPO_ROOT, ...target.split(/[\\/]/))));
-  }
+  const target = /plugins\\jira-companion-demo\\scripts\\app\\start\.mjs/.exec(read(REPO_ROOT, 'Start demo - Windows.cmd'))[0];
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, ...target.split('\\'))));
 });
