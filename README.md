@@ -17,21 +17,30 @@ There are two ways to try it. Neither needs a Jira account. The demo was tested 
 
 You need [Claude Code](https://code.claude.com) and [Node.js](https://nodejs.org) 18 or newer.
 
-1. Download this repository and open a terminal in its folder.
-2. Install the demo:
+**1. Install the demo** in one of two ways:
 
-   ```
-   claude plugin marketplace add ./
-   claude plugin install jira-companion-demo@jira-automation-companion-demo
-   ```
+**Option A - download it first.** Download this repository, open a terminal in its folder and run:
 
-3. Start `claude` and type one of these:
+```
+claude plugin marketplace add ./
+claude plugin install jira-companion-demo@jira-automation-companion-demo
+```
 
-   | Type | What happens |
-   | --- | --- |
-   | `/jira-companion-demo:app` | opens a window where you do everything with buttons |
-   | `/jira-companion-demo:mockup example` | opens a finished example: booking a visit at a hair salon |
-   | `/jira-companion-demo:mockup a booking app for a bike repair shop` | builds a mockup from your description |
+**Option B - straight from GitHub.** You do not download anything yourself, but you need
+[Git](https://git-scm.com). In any terminal run:
+
+```
+claude plugin marketplace add KacperWeiss/jira-automation-companion-plugin-demo
+claude plugin install jira-companion-demo@jira-automation-companion-demo
+```
+
+**2. Start `claude`** and type one of these:
+
+| Type | What happens |
+| --- | --- |
+| `/jira-companion-demo:app` | opens a window where you do everything with buttons |
+| `/jira-companion-demo:mockup example` | opens a finished example: booking a visit at a hair salon |
+| `/jira-companion-demo:mockup a booking app for a bike repair shop` | builds a mockup from your description |
 
 Keep the terminal open while you use the window: Claude works there, and the window shows the result.
 
@@ -59,7 +68,8 @@ anything in Jira. Jira Cloud and Jira on your company's own server (Data Center)
 1. Get a token. Jira Cloud:
    [API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) > **Create API token** (not
    the one "with scopes"). Company server: your profile > **Personal Access Tokens**.
-2. Double-click **Jira token - Windows** in the demo folder and paste the token. It is saved as your
+2. Double-click **Jira token - Windows** in the demo folder (if you installed straight from GitHub,
+   download this repository for this step) and paste the token. It is saved as your
    environment variable `JIRA_PAT`; the same file can remove it again.
 3. Start the demo, or Claude Code with its terminal, again. In the window choose **Connect Jira** and
    enter the address.
