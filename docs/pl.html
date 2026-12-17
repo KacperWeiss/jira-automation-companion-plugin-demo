@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Zamienia rozmowę w specyfikację, klikalne makiety i zadania w Jirze we właściwej kolejności. Demo, przykład i sposób wypróbowania.">
+<title>Jira Automation Companion - Demo</title>
+<link rel="stylesheet" href="example-spec/style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<p class="top"><a href="https://github.com/KacperWeiss/jira-automation-companion-plugin-demo">GitHub</a><a href="index.html" lang="en">English version</a></p>
+<p class="tag">Demo</p>
+<h1>Jira Automation Companion</h1>
+<p class="lead">Zestaw pluginów do Claude Code, który zamienia rozmowę w specyfikację z makietami, zadania w Jirze i kolejność prac.</p>
+<p>Pełna wersja to osobny, prywatny projekt, który już działa. To demo pokazuje jego część: makiety, które można przeklikać.</p>
+</header>
+<main>
+<h2 id="see">Zobacz bez instalowania</h2>
+<section class="show"><div><h3>Kompletna specyfikacja</h3><p>Przygotowana przez pełną wersję na podstawie rozmowy: 15 wymagań, makiety, 23 zadania w Jirze i kolejność prac. Z pytaniami, odpowiedziami, czasem i kosztem.</p><p><a class="go" href="example-spec/pl.html">Otwórz specyfikację</a></p></div><img src="example-spec/images/pl/mockup--wybor-terminu--default--desktop.png" width="1024" height="500" alt="Makieta ekranu wyboru terminu na komputerze"></section>
+<section class="show phone"><div><h3>Klikalna makieta</h3><p>Przykład dołączony do demo: umawianie wizyty u fryzjera, na komputer i telefon. Także z sytuacjami, o których zwykle się zapomina, np. brakiem wolnych terminów.</p><p><a class="go" href="mockup/pl/index.html">Otwórz makietę</a></p></div><img src="images/mockup-pl.png" width="390" height="595" loading="lazy" alt="Makieta ekranu wyboru terminu na telefonie"></section>
+<h2 id="compare">Co jest w demo, a czego nie ma</h2>
+<div class="two"><section><h3>W tym demo</h3><ul><li>makieta z Twojego opisu, zmieniana zwykłymi słowami</li><li>makieta z jednego zadania w Jirze, które demo tylko czyta</li><li>okno aplikacji z przyciskami, bez wpisywania poleceń</li></ul></section><section><h3>Tylko w pełnej wersji</h3><ul><li>pisze specyfikację w Confluence na podstawie rozmowy, razem z makietami</li><li>dzieli ją na zadania w Jirze z estymatami i planuje ich kolejność</li><li>przygotowuje raporty ze sprintu, podsumowania na daily i przeglądy backlogu</li><li>prowadzi programistę od zadania w Jirze do sprawdzonego kodu</li></ul></section></div>
+<p>Pełna wersja najpierw pokazuje zmiany w Jirze i Confluence i czeka na Twoje „tak”, chyba że prosisz dokładnie o daną zmianę.</p>
+<h2 id="try">Wypróbuj demo</h2>
+<p>Potrzebujesz <a href="https://code.claude.com">Claude Code</a>, <a href="https://nodejs.org">Node.js</a> w wersji 18 lub nowszej i <a href="https://git-scm.com">Git</a>. Konto w Jirze nie jest potrzebne. Demo było testowane w systemie Windows. W terminalu uruchom:</p>
+<pre tabindex="0"><code>claude plugin marketplace add KacperWeiss/jira-automation-companion-plugin-demo
+claude plugin install jira-companion-demo@jira-automation-companion-demo</code></pre>
+<p>Potem uruchom <code>claude</code> i wpisz <code>/jira-companion-demo:app</code>.</p>
+<p><a href="https://github.com/KacperWeiss/jira-automation-companion-plugin-demo#readme">Wszystkie sposoby wypróbowania, na GitHubie</a></p>
+<h2 id="contact">Kontakt</h2>
+<p>Nazywam się Kacper Weiss i jestem autorem tego projektu. Napisz do mnie na LinkedIn, jeśli chcesz zobaczyć pełną wersję.</p>
+<p><a class="go" href="https://www.linkedin.com/in/kacper-weiss/">Kacper Weiss na LinkedIn</a></p>
+<p class="small legal">Demo można wypróbować bezpłatnie, ale nie jest to open source. Projekt nie jest powiązany z firmami Atlassian ani Anthropic. Jira i Confluence to znaki towarowe firmy Atlassian.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Turns a conversation into a specification, clickable mockups and Jira issues in the right order. Demo, example and how to try it.">
+<title>Jira Automation Companion - Demo</title>
+<link rel="stylesheet" href="example-spec/style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<p class="top"><a href="https://github.com/KacperWeiss/jira-automation-companion-plugin-demo">GitHub</a><a href="pl.html" lang="pl">Wersja polska</a></p>
+<p class="tag">Demo</p>
+<h1>Jira Automation Companion</h1>
+<p class="lead">A set of plugins for Claude Code that turns a conversation into a specification with mockups, Jira issues and an order of work.</p>
+<p>The full version is a separate, private project that already works. This demo shows one part of it: mockups you can click through.</p>
+</header>
+<main>
+<h2 id="see">See it without installing anything</h2>
+<section class="show"><div><h3>A complete specification</h3><p>Made by the full version from a conversation: 15 requirements, mockups, 23 Jira issues and the order of work. With the questions, the answers, the time and the cost.</p><p><a class="go" href="example-spec/en.html">Open the specification</a></p></div><img src="example-spec/images/en/mockup--wybor-terminu--default--desktop.png" width="1024" height="500" alt="Mockup of the screen for choosing a time, on a computer"></section>
+<section class="show phone"><div><h3>A clickable mockup</h3><p>The example that comes with the demo: booking a visit at a hair salon, for computer and phone. Also with the situations people usually forget, such as no free times.</p><p><a class="go" href="mockup/en/index.html">Open the mockup</a></p></div><img src="images/mockup-en.png" width="390" height="594" loading="lazy" alt="Mockup of the screen for choosing a time, on a phone"></section>
+<h2 id="compare">What is in the demo and what is not</h2>
+<div class="two"><section><h3>In this demo</h3><ul><li>a mockup from your own description, changed in plain words</li><li>a mockup from one Jira issue, which the demo only reads</li><li>an app window with buttons, so you do not have to type commands</li></ul></section><section><h3>Only in the full version</h3><ul><li>writes a specification in Confluence from a conversation, with mockups</li><li>splits it into Jira issues with estimates and plans their order</li><li>prepares sprint reports, stand-up summaries and backlog checks</li><li>takes a developer from a Jira issue to reviewed code</li></ul></section></div>
+<p>The full version shows its changes to Jira and Confluence first and waits for your yes, unless you asked for exactly that change.</p>
+<h2 id="try">Try the demo</h2>
+<p>You need <a href="https://code.claude.com">Claude Code</a>, <a href="https://nodejs.org">Node.js</a> 18 or newer and <a href="https://git-scm.com">Git</a>. You do not need a Jira account. The demo was tested on Windows. In a terminal run:</p>
+<pre tabindex="0"><code>claude plugin marketplace add KacperWeiss/jira-automation-companion-plugin-demo
+claude plugin install jira-companion-demo@jira-automation-companion-demo</code></pre>
+<p>Then start <code>claude</code> and type <code>/jira-companion-demo:app</code>.</p>
+<p><a href="https://github.com/KacperWeiss/jira-automation-companion-plugin-demo#readme">All the ways to try it, on GitHub</a></p>
+<h2 id="contact">Contact</h2>
+<p>I am Kacper Weiss, the author of this project. Write to me on LinkedIn if you want to see the full version.</p>
+<p><a class="go" href="https://www.linkedin.com/in/kacper-weiss/">Kacper Weiss on LinkedIn</a></p>
+<p class="small legal">You may try the demo free of charge; it is not open source. This project is not affiliated with Atlassian or Anthropic. Jira and Confluence are trademarks of Atlassian.</p>
+</main>
+</body>
+</html>

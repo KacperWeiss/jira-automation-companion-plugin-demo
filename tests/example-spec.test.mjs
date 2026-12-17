@@ -44,6 +44,7 @@ describe('example specification', () => {
       assert.equal(new Set(ids).size, ids.length, `${l}: duplicate ids`);
       for (const ref of refs(html[l])) {
         if (ref.startsWith('#')) assert.ok(ids.includes(ref.slice(1)), `${l}: ${ref}`);
+        else if (ref === (l === 'pl' ? '../pl.html' : '../index.html')) assert.ok(fs.existsSync(path.join(DIR, ref)));
         else {
           assert.ok(files.includes(ref), `${l}: ${ref}`);
           used.add(ref);
