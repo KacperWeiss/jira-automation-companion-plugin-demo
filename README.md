@@ -1,6 +1,7 @@
 # Jira Automation Companion - DEMO
 
-> **This is a demo, and it is being built in the open.** It shows one workflow of the full version.
+> **This is a demo.** It shows one small part of Jira Automation Companion. The full version is a
+> separate, private project that already works; only this demo is still being prepared.
 
 Describe an app in plain words and get a mockup you can click through: screens for computer and
 phone, including the situations people usually forget, such as "no free times".
@@ -27,7 +28,21 @@ not need a Jira account.
 
 Your mockups are saved in the `jira-companion-demo` folder in your home folder.
 
-## Progress
+## What the full version already does
+
+- writes a specification in Confluence from a conversation, with mockups like the ones here
+- splits the specification into Jira issues with estimates, and plans their order: what blocks what,
+  and what can be done in parallel
+- prepares sprint reports, stand-up summaries and backlog checks
+- takes a developer from a Jira issue to reviewed code
+- shows its changes to Jira and Confluence first and waits for your yes, unless you asked for exactly
+  that change
+
+A full tour, with pictures, will be added here.
+
+## Preparing this demo
+
+This list is only about the demo, not about the full version.
 
 - [x] Clickable mockups in Claude Code
 - [ ] An app window, so you do not have to type commands
