@@ -28,6 +28,9 @@ export const EXAMPLES = Object.freeze({
   pl: Object.freeze({ slug: 'salon-fryzjerski', file: 'hair-salon.pl.json' }),
 });
 
+/** The example's language when nobody named one: Polish on a Polish system, else English. */
+export const systemLanguage = (locale = Intl.DateTimeFormat().resolvedOptions().locale) => (/^pl\b/i.test(locale) ? 'pl' : 'en');
+
 export const isSlug = (s) => typeof s === 'string' && s.length <= MAX_SLUG && SLUG_RE.test(s) && !DEVICE_RE.test(s);
 
 export function assertSlug(slug) {
@@ -180,7 +183,7 @@ export function listMockups(home) {
  * Copies the built-in example into the demo's folder and builds its preview. An existing copy is
  * kept (the user may have changed it) unless reset is true; kept: true says so.
  */
-export async function openExample(home, language, { reset = false } = {}) {
+export async function openExample(home, language = systemLanguage(), { reset = false } = {}) {
   const example = Object.hasOwn(EXAMPLES, language) ? EXAMPLES[language] : undefined;
   if (!example) throw new Error(`language must be one of: ${Object.keys(EXAMPLES).join(', ')}.`);
   const saved = readMockup(home, example.slug);

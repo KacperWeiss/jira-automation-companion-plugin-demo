@@ -55,10 +55,9 @@ export const tools = [
     inputSchema: {
       type: 'object',
       properties: {
-        language: { type: 'string', enum: Object.keys(EXAMPLES), description: 'The language of the example' },
+        language: { type: 'string', enum: Object.keys(EXAMPLES), description: "The language of the example; omit to use the computer's language" },
         reset: { type: 'boolean', description: 'true: replace the saved copy with the original (only when the user asks for it)' },
       },
-      required: ['language'],
     },
     annotations: { readOnlyHint: false, destructiveHint: true },
     handler: (args) => openExample(demoHome(), args.language, { reset: args.reset === true }),

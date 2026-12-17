@@ -18,8 +18,9 @@ newer, and that restarting Claude Code after installing it helps. Stop.
 
 ## 1. What to build
 
-- `example` (also "przykład"): call `mockup_open_example` with `language` `pl` for a Polish-speaking
-  user, else `en`. Go to step 4. `kept: true` -> say that it is their saved copy, with any earlier
+- `example` (also "przykład"): call `mockup_open_example`. The user has written to you in Polish or
+  English -> that `language`; the command alone says nothing about it -> leave `language` out (the
+  tool takes the computer's language) and answer in the language of the example. Go to step 4. `kept: true` -> say that it is their saved copy, with any earlier
   changes; `reset: true` only when they ask for the original.
 - A description: go to step 2.
 - Nothing: ask **See the example** (ready at once) / **Describe my own app**. When `mockup_list` has
@@ -37,6 +38,7 @@ what you assumed. Then show the list and wait for a yes:
 - 3 to 6 screens, the main path first. A menu or a dialog is a version of its screen.
 - A screen that shows data also gets an empty, a loading and an error version: say in one sentence
   that these are the situations people usually forget.
+- Every screen is made for a computer and a phone; only one of them when the user asks for it.
 - Ask: **Build it** / **Change the list**. A yes that also changes something -> show the list again.
 
 ## 3. Build
@@ -44,7 +46,7 @@ what you assumed. Then show the list and wait for a yes:
 - The slug: the title in lower case, Polish letters to ASCII, words joined by single hyphens, at
   most 40 characters. `mockup_list` already has it -> add `-2` (then `-3`): never overwrite another
   mockup.
-- Say that building takes a few minutes. Start `jira-companion-demo:mockup-builder` with: slug,
+- Say that building takes about a minute, longer for many screens. Start `jira-companion-demo:mockup-builder` with: slug,
   `mode: new`, the language, the brief (what the app does, for whom, what the user said) and the
   accepted list.
 - Then check the result yourself with `mockup_read`: its screens and versions match the list. Not

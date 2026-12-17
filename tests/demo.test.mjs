@@ -107,6 +107,12 @@ describe('example', () => {
     assert.deepEqual(shape(example('pl')), shape(example('en')));
   });
 
+  test('without a language the system decides: Polish or English', async (t) => {
+    assert.deepEqual(['pl-PL', 'pl', 'en-US', 'de-DE', 'plx'].map((l) => store.systemLanguage(l)), ['pl', 'pl', 'en', 'en', 'en']);
+    assert.equal((await store.openExample(tempDir(t))).slug, store.EXAMPLES[store.systemLanguage()].slug);
+    await assert.rejects(store.openExample(tempDir(t), 'de'), /language must be/);
+  });
+
   test('the user\'s changed copy is kept; reset brings the original back', async (t) => {
     const home = tempDir(t);
     const { slug } = await store.openExample(home, 'en');

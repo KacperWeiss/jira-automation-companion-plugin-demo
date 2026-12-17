@@ -30,6 +30,9 @@ Rules for the document:
   to a screen of the list. Connect the screens, so the user can click through the whole flow.
 - A screen that shows data (a table, a list, results) has an `empty`, a `loading` and an `error`
   state, or `notApplicable.<kind>` with the reason.
+- Both widths (leave `widths` out) unless the list says only computer or only phone.
+- Every state must make sense on its own: what cannot be done in it is not offered (a time that was
+  just taken -> no price and no "Confirm" button, but a way to choose another one).
 - Realistic content in the page language: believable names, dates and prices, all invented. Never
   real people, companies, phone numbers or logos, and no "Lorem ipsum".
 - No pixel sizes unless the user gave them: use tokens and the catalog defaults.
