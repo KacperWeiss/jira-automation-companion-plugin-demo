@@ -8,6 +8,9 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
   generator. The model writes data, never HTML; text is always escaped.
 - `scripts/lib/store.mjs` - the demo's folder (`~/jira-companion-demo`, or `JCA_DEMO_HOME`).
 - `scripts/lib/tools.mjs` - the tools, shared by everything that lets a model work on a mockup.
+- `scripts/lib/jira.mjs` - reads one Jira issue (Cloud and Server / Data Center), GET only. The address
+  is set only by the user in the window, never by a tool: the token (environment variable `JIRA_PAT`)
+  goes to it. `Jira token - Windows.cmd` saves the token.
 - `scripts/app/` - the app window: `session.mjs` (one request at a time, answers checked by code),
   `server.mjs` (127.0.0.1 only, one-time link, cookie, Origin check; runs inside the MCP server),
   `wait.mjs` (ends when the user asks for something, which wakes Claude Code up), `ui/` (text only as

@@ -17,6 +17,19 @@ const TEXT = {
     exampleText: 'Booking a visit at a hair salon: six screens, ready at once.',
     openExample: 'Open the example',
     savedTitle: 'Your mockups',
+    jiraTitle: 'Start from a Jira issue',
+    jiraText: 'Optional. Claude reads one issue and suggests its screens. The demo never changes anything in Jira.',
+    issueLabel: 'Issue key or link',
+    jiraConnect: 'Connect Jira',
+    jiraSettings: 'Jira settings',
+    jiraAddress: 'Jira address',
+    jiraEmail: 'Atlassian account e-mail (only for addresses with atlassian.net)',
+    jiraSave: 'Save and check',
+    jiraClose: 'Close',
+    jiraChecking: 'Checking the connection',
+    jiraUser: (name) => `Connected as ${name}.`,
+    tokenFound: 'The token was found in the environment variable JIRA_PAT. It is sent only to this address and is never shown.',
+    tokenMissing: 'There is no token yet. Double-click "Jira token - Windows" in the demo folder, then start the demo or Claude Code again.',
     broken: 'cannot be opened',
     proposalKicker: 'Suggested screens',
     proposalLead: 'Each screen also has the versions people usually forget, such as an empty list or an error.',
@@ -81,6 +94,17 @@ const TEXT = {
       'no-mockup': 'This mockup cannot be opened. Its file may have been changed or removed.',
       'example-unusable': 'The saved copy of the example is damaged. Remove its folder and try again.',
       'too-long': 'This text is too long.',
+      'jira-not-set': 'Connect Jira first.',
+      'jira-no-token': 'The address is saved, but there is no token yet.',
+      'jira-bad-address': 'This is not a usable address. It starts with https://, for example https://your-company.atlassian.net',
+      'jira-bad-email': 'Jira Cloud needs the e-mail of your Atlassian account.',
+      'jira-bad-key': 'Give the key of an issue, such as ABC-123, or its link from the connected Jira.',
+      'jira-sign-in': 'Jira did not accept the token or the e-mail.',
+      'jira-no-access': 'Your Jira account may not see this.',
+      'jira-not-found': 'There is no such issue, or your account cannot see it.',
+      'jira-unreachable': 'Jira cannot be reached. Check the address, the internet connection and the VPN.',
+      'jira-odd-answer': 'This address does not answer like Jira. Check it, including a part such as /jira at its end.',
+      'jira-failed': 'Jira had a problem. Try again in a moment.',
       'no-key': 'Enter your API key on the start page first.',
       other: 'That did not work. Try again.',
     },
@@ -98,6 +122,19 @@ const TEXT = {
     exampleText: 'Umawianie wizyty u fryzjera: sześć ekranów, dostępne od razu.',
     openExample: 'Otwórz przykład',
     savedTitle: 'Twoje makiety',
+    jiraTitle: 'Zacznij od zadania w Jirze',
+    jiraText: 'Opcjonalnie. Claude czyta jedno zadanie i proponuje do niego ekrany. Demo niczego w Jirze nie zmienia.',
+    issueLabel: 'Numer zadania albo link',
+    jiraConnect: 'Połącz z Jirą',
+    jiraSettings: 'Ustawienia Jiry',
+    jiraAddress: 'Adres Jiry',
+    jiraEmail: 'E-mail konta Atlassian (tylko przy adresach z atlassian.net)',
+    jiraSave: 'Zapisz i sprawdź',
+    jiraClose: 'Zamknij',
+    jiraChecking: 'Sprawdzam połączenie',
+    jiraUser: (name) => `Połączono jako ${name}.`,
+    tokenFound: 'Token został znaleziony w zmiennej środowiskowej JIRA_PAT. Trafia tylko pod ten adres i nigdzie go nie widać.',
+    tokenMissing: 'Nie ma jeszcze tokenu. Kliknij dwukrotnie „Jira token - Windows” w folderze demo, a potem uruchom demo albo Claude Code ponownie.',
     broken: 'nie da się otworzyć',
     proposalKicker: 'Proponowane ekrany',
     proposalLead: 'Każdy ekran ma też wersje, o których łatwo zapomnieć, na przykład pustą listę albo błąd.',
@@ -161,6 +198,17 @@ const TEXT = {
       'no-mockup': 'Tej makiety nie da się otworzyć. Jej plik mógł zostać zmieniony albo usunięty.',
       'example-unusable': 'Zapisana kopia przykładu jest uszkodzona. Usuń jej folder i spróbuj ponownie.',
       'too-long': 'Ten tekst jest za długi.',
+      'jira-not-set': 'Najpierw połącz się z Jirą.',
+      'jira-no-token': 'Adres jest zapisany, ale nie ma jeszcze tokenu.',
+      'jira-bad-address': 'Tego adresu nie da się użyć. Zaczyna się od https://, na przykład https://twoja-firma.atlassian.net',
+      'jira-bad-email': 'Jira Cloud wymaga adresu e-mail Twojego konta Atlassian.',
+      'jira-bad-key': 'Podaj numer zadania, na przykład ABC-123, albo link z połączonej Jiry.',
+      'jira-sign-in': 'Jira nie przyjęła tokenu albo adresu e-mail.',
+      'jira-no-access': 'Twoje konto w Jirze nie ma do tego dostępu.',
+      'jira-not-found': 'Nie ma takiego zadania albo Twoje konto go nie widzi.',
+      'jira-unreachable': 'Nie można połączyć się z Jirą. Sprawdź adres, internet i VPN.',
+      'jira-odd-answer': 'Ten adres nie odpowiada jak Jira. Sprawdź go, także część na końcu, na przykład /jira.',
+      'jira-failed': 'Jira ma chwilowy problem. Spróbuj ponownie za chwilę.',
       'no-key': 'Najpierw wpisz klucz API na stronie startowej.',
       other: 'Nie udało się. Spróbuj ponownie.',
     },
@@ -181,6 +229,8 @@ let width = 'desktop';
 let seen; // ids already reacted to: { proposal, result }
 let failures = 0;
 let errorTimer;
+let jiraOpen = false; // the settings form is shown
+let jiraNote; // the result of the last check: { user } | { code } | { checking }
 
 const t = () => TEXT[language];
 /** A text that differs when the window works with an API key. */
@@ -287,7 +337,32 @@ function renderLog(node, messages) {
   if (added) node.lastElementChild?.scrollIntoView({ block: 'nearest' });
 }
 
+function renderJira() {
+  const { url, hasToken } = state.jira;
+  $('jira-issue').hidden = jiraOpen || !url;
+  $('jira-connect').hidden = jiraOpen || Boolean(url);
+  $('jira-settings').hidden = !jiraOpen;
+  $('jira-token').textContent = hasToken ? t().tokenFound : t().tokenMissing;
+  $('jira-save').disabled = Boolean(jiraNote?.checking);
+  const note = $('jira-note');
+  note.hidden = !jiraNote;
+  if (!jiraNote) return;
+  note.textContent = jiraNote.checking ? t().jiraChecking : jiraNote.user ? t().jiraUser(jiraNote.user) : t().errors[jiraNote.code] ?? t().errors.other;
+  note.classList.toggle('is-bad', Boolean(jiraNote.code));
+}
+
+function openJiraSettings(open) {
+  jiraOpen = open;
+  jiraNote = undefined;
+  if (open) {
+    $('jira-url').value = state.jira.url ?? '';
+    $('jira-email').value = state.jira.email ?? '';
+  }
+  renderJira();
+}
+
 function renderHome() {
+  renderJira();
   $('to-proposal').hidden = !state.proposal;
   $('saved').hidden = !state.mockups.length;
   fill($('saved-list'), state.mockups, () => state.mockups.map((m) => {
@@ -452,6 +527,29 @@ $('describe').addEventListener('submit', (event) => {
     $('description').value = '';
   });
 });
+$('jira-issue').addEventListener('submit', (event) => {
+  event.preventDefault();
+  act(async () => {
+    $('issue-send').disabled = true; // until Jira has answered
+    await request('propose', { issue: $('issue').value });
+    $('issue').value = '';
+  });
+});
+$('jira-settings').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  jiraNote = { checking: true };
+  renderJira();
+  try {
+    jiraNote = { user: (await call('/api/jira', { url: $('jira-url').value, email: $('jira-email').value })).user };
+    jiraOpen = false;
+  } catch (err) {
+    jiraNote = { code: err.code ?? 'other' };
+  }
+  await poll();
+});
+$('jira-connect').addEventListener('click', () => openJiraSettings(true));
+$('jira-edit').addEventListener('click', () => openJiraSettings(true));
+$('jira-close').addEventListener('click', () => openJiraSettings(false));
 $('revise').addEventListener('submit', (event) => {
   event.preventDefault();
   act(() => request('propose', { text: $('revision').value }));

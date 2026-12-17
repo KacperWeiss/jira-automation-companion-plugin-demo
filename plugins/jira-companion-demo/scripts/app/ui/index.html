@@ -50,6 +50,7 @@
         <button type="submit" class="primary needs-claude" data-t="propose"></button>
         <p class="hint" data-t="proposeHint"></p>
       </form>
+      <div class="side">
       <div class="card">
         <h2 data-t="exampleTitle"></h2>
         <p data-t="exampleText"></p>
@@ -58,6 +59,32 @@
           <h2 data-t="savedTitle"></h2>
           <ul class="saved" id="saved-list"></ul>
         </div>
+      </div>
+      <div class="card">
+        <h2 data-t="jiraTitle"></h2>
+        <p data-t="jiraText"></p>
+        <form id="jira-issue">
+          <label for="issue" data-t="issueLabel"></label>
+          <input id="issue" maxlength="500" required autocomplete="off" placeholder="ABC-123">
+          <div class="row">
+            <button type="submit" class="primary needs-claude" id="issue-send" data-t="propose"></button>
+            <button type="button" class="quiet" id="jira-edit" data-t="jiraSettings"></button>
+          </div>
+        </form>
+        <button type="button" id="jira-connect" data-t="jiraConnect"></button>
+        <form id="jira-settings" hidden>
+          <label for="jira-url" data-t="jiraAddress"></label>
+          <input id="jira-url" maxlength="500" required autocomplete="off" placeholder="https://your-company.atlassian.net">
+          <label for="jira-email" data-t="jiraEmail"></label>
+          <input id="jira-email" maxlength="250" autocomplete="off">
+          <p class="hint" id="jira-token"></p>
+          <div class="row">
+            <button type="submit" class="primary" id="jira-save" data-t="jiraSave"></button>
+            <button type="button" class="quiet" id="jira-close" data-t="jiraClose"></button>
+          </div>
+        </form>
+        <p class="note" id="jira-note" role="status" hidden></p>
+      </div>
       </div>
     </div>
     <ol class="log" id="home-log"></ol>

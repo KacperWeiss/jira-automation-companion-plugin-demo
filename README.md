@@ -51,6 +51,22 @@ how much each request cost. The key stays in the program's memory until you clos
 never saved, and it is sent only to Anthropic. You can also set it in the environment variable
 `JCA_DEMO_API_KEY` before you start the demo.
 
+## Start from a Jira issue (optional)
+
+The demo can read one Jira issue and suggest the screens it needs. It **only reads**: it cannot change
+anything in Jira. Jira Cloud and Jira on your company's own server (Data Center) both work.
+
+1. Get a token. Jira Cloud:
+   [API tokens](https://id.atlassian.com/manage-profile/security/api-tokens) > **Create API token** (not
+   the one "with scopes"). Company server: your profile > **Personal Access Tokens**.
+2. Double-click **Jira token - Windows** in the demo folder and paste the token. It is saved as your
+   environment variable `JIRA_PAT`; the same file can remove it again.
+3. Start the demo, or Claude Code with its terminal, again. In the window choose **Connect Jira** and
+   enter the address.
+
+Then type the issue key in the window, or `/jira-companion-demo:mockup ABC-123` in Claude Code. The text
+of that issue is sent to Claude, like everything else you ask it about. The token is not.
+
 ## Where your mockups are
 
 Both ways save them in the `jira-companion-demo` folder in your home folder, so a mockup made in one
@@ -75,7 +91,7 @@ This list is only about the demo, not about the full version.
 - [x] Clickable mockups in Claude Code
 - [x] An app window, so you do not have to type commands
 - [x] The app without Claude Code, with your own API key (experimental)
-- [ ] A mockup from a Jira issue
+- [x] A mockup from a Jira issue
 - [ ] An example specification, as the full version writes it in Confluence
 - [ ] A live example online, and a tour of everything the full version can do
 

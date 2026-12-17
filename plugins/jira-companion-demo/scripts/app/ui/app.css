@@ -58,6 +58,11 @@ main { flex: 1; min-height: 0; overflow: auto; }
 .hint { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .columns { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; align-items: start; margin-top: 20px; }
 .card { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.side { display: grid; gap: 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#jira-settings input { margin-bottom: 10px; }
+.note { margin: 14px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+.note.is-bad { background: var(--warn-soft); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
 .chips button { min-height: 30px; padding: 2px 12px; border-radius: 999px; font-size: 13px; font-weight: 400; }
 #saved { margin-top: 24px; }

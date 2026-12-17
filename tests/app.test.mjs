@@ -254,7 +254,6 @@ describe('server', () => {
     await win.post('/api/request', { action: 'propose', text: 'Zażółć\n"x"', language: 'pl' });
     const first = await waiting;
     assert.equal(first.status, 0);
-    assert.equal(first.out.split('\n').length, 1);
     assert.deepEqual([JSON.parse(first.out).action, JSON.parse(first.out).text], ['propose', 'Zażółć\n"x"']);
     const second = run(app.id);
     await new Promise((resolve) => setTimeout(resolve, 500));

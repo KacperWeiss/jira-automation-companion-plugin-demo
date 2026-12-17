@@ -42,6 +42,8 @@ export class Session {
   proposal = null;
   /** The user's words the proposal is made from. */
   description = undefined;
+  /** The Jira issue the proposal is made from (lib/jira.mjs readIssue). */
+  issue = undefined;
   messages = [];
   /** The last finished mockup { id, slug }, so the window can open it. */
   result = null;
@@ -64,7 +66,7 @@ export class Session {
   // --- the window ---------------------------------------------------------------------------
 
   /** The window's request. One at a time, so the user always knows what is being worked on. */
-  submit({ action, text: body, slug, language } = {}) {
+  submit({ action, text: body, slug, language } = {}, issue) {
     if (!ACTIONS.includes(action)) throw new RequestError('bad-request', 'unknown action');
     if (language !== 'en' && language !== 'pl') throw new RequestError('bad-request', 'unknown language');
     if (this.request) throw new RequestError('busy');
@@ -74,6 +76,13 @@ export class Session {
       request.proposal = this.#plainProposal();
       request.slug = freeSlug(this.home, this.proposal.title);
       request.description = this.description;
+      request.issue = this.issue;
+    } else if (issue && action === 'propose') {
+      // A new start: the issue takes the place of the user's own words.
+      this.startOver();
+      this.issue = issue;
+      request.issue = issue;
+      this.#say('you', `${issue.key}: ${issue.summary}`);
     } else {
       request.text = text(body, 'text', LIMITS.text);
       if (action === 'change') {
@@ -82,6 +91,7 @@ export class Session {
       } else {
         // A change to the list, or the answer to a question: the first description goes along.
         if (this.description) request.description = this.description;
+        if (this.issue) request.issue = this.issue;
         if (this.proposal) request.previousProposal = this.#plainProposal();
         this.description = this.description ? `${this.description}\n${request.text}`.slice(0, 3 * LIMITS.text) : request.text;
       }
@@ -109,14 +119,19 @@ export class Session {
     this.#say('app', why, { code: true, ...(detail ? { detail } : {}), ...(action === 'change' ? { slug } : {}) });
     this.request = null;
     controller.abort();
-    if (!this.proposal) this.description = undefined;
+    if (!this.proposal) this.#forgetWords();
+  }
+
+  #forgetWords() {
+    this.description = undefined;
+    this.issue = undefined;
   }
 
   /** A new description: the old list and its words are dropped. */
   startOver() {
     if (this.request) throw new RequestError('busy');
     this.proposal = null;
-    this.description = undefined;
+    this.#forgetWords();
   }
 
   windowBye() {
@@ -255,7 +270,7 @@ export class Session {
       this.result = { id: newId(), slug: request.slug };
       if (request.action === 'build') {
         this.proposal = null;
-        this.description = undefined;
+        this.#forgetWords();
       }
     }
     // Before a mockup is built there is none to show the message with.

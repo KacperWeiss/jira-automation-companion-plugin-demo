@@ -16,7 +16,9 @@ function candidates(platform, env) {
 
 function start(file, args) {
   return new Promise((resolve) => {
-    const child = spawn(file, args, { detached: true, stdio: 'ignore' });
+    // The browser has no use for the user's secrets.
+    const { JIRA_PAT, JCA_DEMO_API_KEY, ...env } = process.env;
+    const child = spawn(file, args, { detached: true, stdio: 'ignore', env });
     child.once('error', () => resolve(false));
     child.once('spawn', () => {
       child.unref();

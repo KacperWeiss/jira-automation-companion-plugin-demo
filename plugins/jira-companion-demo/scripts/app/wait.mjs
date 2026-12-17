@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Waits until the user asks for something in the app window, prints that one request as JSON and
-// ends, which wakes Claude Code up. Usage: node wait.mjs <session>
+// Waits until the user asks for something in the app window, prints that one request as JSON
+// (over several lines, so a long Jira issue is not one huge line) and ends, which wakes Claude Code up. Usage: node wait.mjs <session>
 import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -19,7 +19,7 @@ async function nextRequest(id) {
   for (let first = true; ; first = false) {
     try {
       const res = await fetch(`${app.origin}/agent/wait${first ? '' : '?again'}`, { headers: { 'x-jca-key': app.key } });
-      if (res.status === 200) return await res.text();
+      if (res.status === 200) return JSON.stringify(await res.json(), null, 1);
       if (res.status !== 204) return ENDED;
       failures = 0;
     } catch {

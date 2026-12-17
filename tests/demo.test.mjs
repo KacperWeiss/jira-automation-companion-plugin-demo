@@ -185,7 +185,7 @@ describe('packaging', () => {
     for (const file of walk(REPO_ROOT)) {
       const text = fs.readFileSync(file, 'utf8');
       for (const [m] of text.matchAll(/[\w.+-]+@[\w-]+\.[a-z]{2,}|[\w-]+\.atlassian\.net|ATATT[\w-]+|sk-ant-[\w-]+|[A-Z]:[\\/]+Users[\\/]+\w+/gi)) {
-        if (!/@example\.(com|org)$/i.test(m)) found.push(`${path.relative(REPO_ROOT, file)}: ${m}`);
+        if (!/@example\.(com|org)$|^(your-company|twoja-firma)\.atlassian\.net$/i.test(m)) found.push(`${path.relative(REPO_ROOT, file)}: ${m}`);
       }
     }
     assert.deepEqual(found, []);

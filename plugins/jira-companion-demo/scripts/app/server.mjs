@@ -8,6 +8,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inside, isSlug, listMockups, openExample, readMockup, systemLanguage, writeAtomic } from '../lib/store.mjs';
+import { JiraProblem, hasToken, readIssue, readSettings, saveSettings, whoAmI } from '../lib/jira.mjs';
 import { pageName, renderPage } from '../lib/mockup-html.mjs';
 import { ApiError, checkKey, looksLikeKey } from '../api/client.mjs';
 import { runWorker } from '../api/worker.mjs';
@@ -95,7 +96,7 @@ async function writeSessionFile(home, id, data) {
  * command, or, with api ({ key?, url? }), here with the user's API key, until the window closes
  * (onClosed). The key lives only in this object: no file, log or answer ever has it.
  */
-export async function startApp(home, { language = systemLanguage(), waitMs = WAIT_MS, api, onClosed = () => {} } = {}) {
+export async function startApp(home, { language = systemLanguage(), waitMs = WAIT_MS, api, env = process.env, onClosed = () => {} } = {}) {
   const session = new Session(home);
   const id = crypto.randomBytes(4).toString('hex');
   const cookie = secret();
@@ -156,9 +157,17 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   }
 
   const actions = {
-    '/api/request': (body) => {
+    '/api/request': async (body) => {
       if (access && !access.key) throw new RequestError('no-key');
-      return session.submit(body);
+      if (body.action !== 'propose' || body.issue === undefined) return session.submit(body);
+      if (session.request) throw new RequestError('busy');
+      // Read here, by code: Claude gets the text of this one issue and no way into Jira.
+      return session.submit(body, await readIssue(home, body.issue, env));
+    },
+    // Saved also when the check fails: without a token yet, or away from the company network.
+    '/api/jira': async (body) => {
+      await saveSettings(home, body);
+      return { user: await whoAmI(home, env) };
     },
     '/api/cancel': () => session.cancel(),
     '/api/start-over': () => session.startOver(),
@@ -184,6 +193,11 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
     };
   }
 
+  const jiraState = () => {
+    const { url, email } = readSettings(home) ?? {};
+    return { url, email, hasToken: hasToken(env) };
+  };
+
   async function handle(req, res) {
     // Only our own address: a web page that points its own name at 127.0.0.1 is refused.
     if (`http://${req.headers.host}` !== origin) return send(res, 403, 'forbidden');
@@ -201,7 +215,7 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
     if (page) return preview(res, page[1], page[2]);
     if (pathname === '/api/state') {
       session.windowSeen();
-      return send(res, 200, { language, mode: access ? 'api' : 'claude-code', hasKey: Boolean(access?.key), ...session.snapshot(), mockups: savedMockups() });
+      return send(res, 200, { language, mode: access ? 'api' : 'claude-code', hasKey: Boolean(access?.key), jira: jiraState(), ...session.snapshot(), mockups: savedMockups() });
     }
     if (pathname === '/api/mockup') return send(res, 200, details(searchParams.get('slug')));
     const file = STATIC.get(pathname);
@@ -212,7 +226,7 @@ export async function startApp(home, { language = systemLanguage(), waitMs = WAI
   const server = http.createServer((req, res) => {
     handle(req, res).catch((err) => {
       if (res.headersSent || res.destroyed) return;
-      if (err instanceof ApiError) send(res, 400, { error: err.code });
+      if (err instanceof ApiError || err instanceof JiraProblem) send(res, 400, { error: err.code });
       else if (err instanceof RequestError) send(res, err.code === 'busy' ? 409 : 400, { error: err.code });
       else send(res, 500, { error: 'internal' });
     });

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// The demo's local MCP server: JSON-RPC over stdin / stdout, no dependencies, no internet. The app
-// window (app_open) is served from this process too, on 127.0.0.1 only.
+// The demo's local MCP server: JSON-RPC over stdin / stdout, no dependencies. The app window
+// (app_open) is served from this process too, on 127.0.0.1 only. The internet is used only to read a
+// Jira issue the user asked for (lib/jira.mjs).
 import fs from 'node:fs';
 import readline from 'node:readline';
 import { callTool, tools as mockupTools } from '../lib/tools.mjs';
