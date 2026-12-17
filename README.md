@@ -23,8 +23,11 @@ not need a Jira account.
 
    | Type | What happens |
    | --- | --- |
+   | `/jira-companion-demo:app` | opens a window where you do everything with buttons |
    | `/jira-companion-demo:mockup example` | opens a finished example: booking a visit at a hair salon |
    | `/jira-companion-demo:mockup a booking app for a bike repair shop` | builds a mockup from your description |
+
+Keep the terminal open while you use the window: Claude works there, and the window shows the result.
 
 Your mockups are saved in the `jira-companion-demo` folder in your home folder.
 
@@ -45,7 +48,7 @@ A full tour, with pictures, will be added here.
 This list is only about the demo, not about the full version.
 
 - [x] Clickable mockups in Claude Code
-- [ ] An app window, so you do not have to type commands
+- [x] An app window, so you do not have to type commands
 - [ ] The app without Claude Code, with your own API key
 - [ ] A mockup from a Jira issue
 - [ ] An example specification, as the full version writes it in Confluence

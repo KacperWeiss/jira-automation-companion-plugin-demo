@@ -8,6 +8,11 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
   generator. The model writes data, never HTML; text is always escaped.
 - `scripts/lib/store.mjs` - the demo's folder (`~/jira-companion-demo`, or `JCA_DEMO_HOME`).
 - `scripts/lib/tools.mjs` - the tools, shared by everything that lets a model work on a mockup.
+- `scripts/app/` - the app window: `session.mjs` (one request at a time, answers checked by code),
+  `server.mjs` (127.0.0.1 only, one-time link, cookie, Origin check; runs inside the MCP server),
+  `wait.mjs` (ends when the user asks for something, which wakes Claude Code up), `ui/` (text only as
+  text, never HTML; every text in EN and PL). The window sends an action and the user's words, never
+  a prompt: the rules live in `skills/app`.
 - `scripts/mcp/server.mjs`, `scripts/hooks/session-start.mjs`, `skills/`, `agents/`, `examples/`.
 
 ## Rules

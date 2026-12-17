@@ -23,7 +23,8 @@ newer, and that restarting Claude Code after installing it helps. Stop.
   tool takes the computer's language) and answer in the language of the example. Go to step 4. `kept: true` -> say that it is their saved copy, with any earlier
   changes; `reset: true` only when they ask for the original.
 - A description: go to step 2.
-- Nothing: ask **See the example** (ready at once) / **Describe my own app**. When `mockup_list` has
+- Nothing: ask **See the example** (ready at once) / **Describe my own app** / **Open the app window**
+  (the `jira-companion-demo:app` skill). When `mockup_list` has
   mockups, also offer **Continue with a saved one** (choose one -> step 4).
 
 ## 2. The list of screens
