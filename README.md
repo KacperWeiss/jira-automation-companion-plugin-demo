@@ -1,7 +1,12 @@
 # Jira Automation Companion - DEMO
 
+[Wersja polska](README.pl.md)
+
 > **This is a demo.** It shows one small part of Jira Automation Companion. The full version is a
 > separate, private project that already works; only this demo is still being prepared.
+
+**[See the demo online](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/)**, without
+installing anything: a mockup to click through and a complete example specification.
 
 Describe an app in plain words and get a mockup you can click through: screens for computer and
 phone, including the situations people usually forget, such as "no free times".
@@ -92,9 +97,9 @@ also opens in the other.
 - shows its changes to Jira and Confluence first and waits for your yes, unless you asked for exactly
   that change
 
-**See an example:** [a specification made by the full version](docs/example-spec), in English and Polish,
-with mockups, the order of work and the conversation it was made from. GitHub shows web pages as
-code, so download this repository and open `docs/example-spec/en.html` or `pl.html` in a browser.
+**See an example:**
+[a specification made by the full version](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/example-spec/en.html),
+with mockups, the order of work and the conversation it was made from.
 
 A full tour, with pictures, will be added here.
 
@@ -106,8 +111,9 @@ This list is only about the demo, not about the full version.
 - [x] An app window, so you do not have to type commands
 - [x] The app without Claude Code, with your own API key (experimental)
 - [x] A mockup from a Jira issue
-- [x] An [example specification](docs/example-spec), as the full version writes it in Confluence
-- [ ] A live example online, and a tour of everything the full version can do
+- [x] An example specification, as the full version writes it in Confluence
+- [x] An example to look at online
+- [ ] A tour of everything the full version can do
 
 ## License
 

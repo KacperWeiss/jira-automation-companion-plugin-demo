@@ -12,6 +12,7 @@ const html = Object.fromEntries(Object.entries(pages).map(([l, f]) => [l, fs.rea
 const OUTSIDE = new Set([
   'https://github.com/KacperWeiss/jira-automation-companion-plugin-demo',
   'https://github.com/KacperWeiss/jira-automation-companion-plugin-demo#readme',
+  'https://github.com/KacperWeiss/jira-automation-companion-plugin-demo/blob/main/README.pl.md',
   'https://www.linkedin.com/in/kacper-weiss/',
   'https://code.claude.com',
   'https://nodejs.org',
@@ -45,5 +46,21 @@ describe('site', () => {
       for (const [tag] of s.matchAll(/<img [^>]*>/g)) assert.match(tag, /alt="[^"]{5,}"/);
     }
     assert.ok(fs.existsSync(path.join(DOCS, '.nojekyll')));
+  });
+
+  test('both READMEs have the same parts and commands, and their links work', () => {
+    const readme = Object.fromEntries([['en', 'README.md'], ['pl', 'README.pl.md']].map(([l, f]) => [l, fs.readFileSync(path.join(REPO_ROOT, f), 'utf8').replaceAll('\r\n', '\n')]));
+    const shape = (s) => s.split('\n').filter((x) => /^(#+ |\d\. |- |\||```|claude )/.test(x)).map((x) => (x.startsWith('claude ') ? x : x.match(/^(#+|\d\.|- \[.\]|-|\||```)/)[0]));
+    assert.deepEqual(shape(readme.en), shape(readme.pl));
+    const anchor = (h) => h.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+    for (const s of Object.values(readme)) {
+      const ids = [...s.matchAll(/^#+ (.*)$/gm)].map((m) => anchor(m[1]));
+      for (const [, ref] of s.matchAll(/\]\(([^)]+)\)/g)) {
+        const own = ref.split('https://kacperweiss.github.io/jira-automation-companion-plugin-demo/')[1];
+        if (own !== undefined) assert.ok(fs.existsSync(path.join(DOCS, own || 'index.html')), ref);
+        else if (ref.startsWith('#')) assert.ok(ids.includes(ref.slice(1)), ref);
+        else if (!ref.startsWith('https:')) assert.ok(fs.existsSync(path.join(REPO_ROOT, ref)), ref);
+      }
+    }
   });
 });
