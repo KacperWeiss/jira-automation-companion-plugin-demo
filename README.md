@@ -82,6 +82,10 @@ also opens in the other.
 - shows its changes to Jira and Confluence first and waits for your yes, unless you asked for exactly
   that change
 
+**See an example:** [a specification made by the full version](docs/example-spec), in English and Polish,
+with mockups, the order of work and the conversation it was made from. GitHub shows web pages as
+code, so download this repository and open `docs/example-spec/en.html` or `pl.html` in a browser.
+
 A full tour, with pictures, will be added here.
 
 ## Preparing this demo
@@ -92,7 +96,7 @@ This list is only about the demo, not about the full version.
 - [x] An app window, so you do not have to type commands
 - [x] The app without Claude Code, with your own API key (experimental)
 - [x] A mockup from a Jira issue
-- [ ] An example specification, as the full version writes it in Confluence
+- [x] An [example specification](docs/example-spec), as the full version writes it in Confluence
 - [ ] A live example online, and a tour of everything the full version can do
 
 ## License

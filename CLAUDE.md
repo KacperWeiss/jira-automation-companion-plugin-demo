@@ -21,6 +21,8 @@ technical: plain language everywhere a user looks, and the word DEMO in every na
   the document rules from `agents/mockup-builder.md`). The user's key stays in memory: never in a
   file, a log, an answer to the window or a child process. Tests use `tests/helpers/fake-api.mjs`.
 - `scripts/mcp/server.mjs`, `scripts/hooks/session-start.mjs`, `skills/`, `agents/`, `examples/`.
+- `docs/example-spec/` - an example made by the full version: static pages in EN and PL, no scripts, only
+  files next to them. Generated outside this repository: keep both languages the same when you edit by hand.
 
 ## Rules
 
