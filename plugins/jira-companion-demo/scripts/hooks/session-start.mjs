@@ -8,11 +8,11 @@ try {
     process.stdout.write(
       JSON.stringify({
         systemMessage:
-          'Jira Companion DEMO is ready. Type /jira-companion-demo:mockup example to see a finished clickable mockup, or /jira-companion-demo:mockup to make your own. No Jira account needed.',
+          'Jira Companion DEMO is ready. Type /jira-companion-demo:app to open its window, or /jira-companion-demo:mockup example to see a finished clickable mockup right here. No Jira account needed.',
         hookSpecificOutput: {
           hookEventName: 'SessionStart',
           additionalContext:
-            'The jira-companion-demo plugin (a DEMO) is installed and has not been used yet. If the user asks how to start with it, offer the jira-companion-demo:mockup skill: its built-in example or a mockup from their own description. Do not bring it up otherwise.',
+            'The jira-companion-demo plugin (a DEMO) is installed and has not been used yet. If the user asks how to start with it, offer the jira-companion-demo:app skill (a window with buttons) or jira-companion-demo:mockup (the same in the terminal). Do not bring it up otherwise.',
         },
       }),
     );

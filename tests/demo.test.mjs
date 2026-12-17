@@ -12,7 +12,9 @@ import { startMcpServer } from './helpers/mcp-client.mjs';
 const store = await lib('store.mjs');
 const { validateMockup } = await lib('mockup-schema.mjs');
 const { renderPage } = await lib('mockup-html.mjs');
-const { tools } = await lib('tools.mjs');
+const { tools: mockupTools } = await lib('tools.mjs');
+const { appTools } = await import(new URL('../plugins/jira-companion-demo/scripts/app/tools.mjs', import.meta.url));
+const tools = [...mockupTools, ...appTools];
 const example = (language) => JSON.parse(fs.readFileSync(path.join(PLUGIN_ROOT, 'examples', `hair-salon.${language}.json`), 'utf8'));
 const previewDir = (home, slug) => path.join(home, 'mockups', slug, 'preview');
 
@@ -192,9 +194,9 @@ describe('packaging', () => {
   test('the agent and the skill name only tools that exist; the agent has no other tools', () => {
     const prefix = 'mcp__plugin_jira-companion-demo_mockups__';
     const names = new Set(tools.map((x) => prefix + x.name));
-    for (const [file, key] of [['agents/mockup-builder.md', 'tools'], ['skills/mockup/SKILL.md', 'allowed-tools']]) {
+    for (const [file, key] of [['agents/mockup-builder.md', 'tools'], ['skills/mockup/SKILL.md', 'allowed-tools'], ['skills/app/SKILL.md', 'allowed-tools']]) {
       const line = fs.readFileSync(path.join(PLUGIN_ROOT, file), 'utf8').match(new RegExp(`^${key}: (.+)$`, 'm'))[1];
-      for (const name of line.split(', ')) assert.ok(names.has(name), `${file}: ${name}`);
+      for (const name of line.split(', ')) assert.ok(names.has(name) || name === 'Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/app/wait.mjs" *)', `${file}: ${name}`);
     }
   });
 });

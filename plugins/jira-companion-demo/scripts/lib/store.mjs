@@ -51,7 +51,7 @@ const errorText = (err) => String(err?.code ?? err?.message ?? 'error').slice(0,
 const refuse = (reason, extra = {}) => ({ written: false, reason, ...extra });
 
 /** The absolute path of <home>/<segments>, after checking that no part of it is a symbolic link. */
-function inside(home, ...segments) {
+export function inside(home, ...segments) {
   let current = home;
   for (const segment of segments) {
     current = path.join(current, segment);
@@ -62,10 +62,10 @@ function inside(home, ...segments) {
 }
 
 /** Atomic replace: a temporary file next to the target, then a rename (retried while Windows holds the file). */
-async function writeAtomic(file, text) {
+export async function writeAtomic(file, text, mode = 0o666) {
   const tmp = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`);
   try {
-    fs.writeFileSync(tmp, text, { flag: 'wx' });
+    fs.writeFileSync(tmp, text, { flag: 'wx', mode });
     for (let attempt = 0; ; attempt++) {
       try {
         fs.renameSync(tmp, file);
@@ -177,6 +177,17 @@ export function listMockups(home) {
     })
     .filter((m) => m.reason !== 'missing')
     .sort((a, b) => (b.changed ?? '').localeCompare(a.changed ?? ''));
+}
+
+/** A free folder name for a title: "Rezerwacja kortów" -> rezerwacja-kortow, then -2, -3 ... */
+export function freeSlug(home, title) {
+  const ascii = String(title).toLowerCase().replace(/ł/g, 'l').normalize('NFKD').replace(/\p{M}/gu, '');
+  const base = ascii.replace(/[^a-z0-9]+/g, '-').replace(/^-/, '').slice(0, MAX_SLUG - 4).replace(/-$/, '');
+  const root = isSlug(base) ? base : 'mockup';
+  for (let n = 1; ; n++) {
+    const slug = n === 1 ? root : `${root}-${n}`;
+    if (!fs.existsSync(path.join(home, 'mockups', slug))) return slug;
+  }
 }
 
 /**

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira Companion - DEMO</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">Jira Companion <span class="demo">DEMO</span></span>
+  <button type="button" id="home" data-t="toStart" hidden></button>
+  <span class="status" id="status" role="status"><span class="dot"></span><span id="status-text"></span></span>
+  <span class="languages" role="group" aria-label="Language / Język">
+    <button type="button" data-language="en">EN</button>
+    <button type="button" data-language="pl">PL</button>
+  </span>
+</header>
+
+<div class="banner" id="banner" role="status" hidden>
+  <span class="spinner" id="banner-spinner"></span>
+  <div class="banner-text"><strong id="banner-title"></strong><span id="banner-detail"></span></div>
+  <button type="button" class="quiet" id="cancel" data-t="stop"></button>
+</div>
+<div class="banner is-error" id="error" role="alert" hidden><div class="banner-text"><strong id="error-text"></strong></div></div>
+
+<main>
+  <section id="view-home" hidden>
+    <h1 data-t="homeTitle"></h1>
+    <p class="lead" data-t="homeLead"></p>
+    <button type="button" id="to-proposal" data-t="toProposal" hidden></button>
+    <div class="columns">
+      <form class="card" id="describe">
+        <h2 data-t="describeTitle"></h2>
+        <label for="description" data-t="describeLabel"></label>
+        <textarea id="description" rows="5" maxlength="4000" required></textarea>
+        <div class="chips" id="ideas"></div>
+        <button type="submit" class="primary needs-claude" data-t="propose"></button>
+        <p class="hint" data-t="proposeHint"></p>
+      </form>
+      <div class="card">
+        <h2 data-t="exampleTitle"></h2>
+        <p data-t="exampleText"></p>
+        <button type="button" class="primary" id="example" data-t="openExample"></button>
+        <div id="saved" hidden>
+          <h2 data-t="savedTitle"></h2>
+          <ul class="saved" id="saved-list"></ul>
+        </div>
+      </div>
+    </div>
+    <ol class="log" id="home-log"></ol>
+  </section>
+
+  <section id="view-proposal" hidden>
+    <p class="kicker" data-t="proposalKicker"></p>
+    <h1 id="proposal-title"></h1>
+    <p class="lead" data-t="proposalLead"></p>
+    <ol class="screens" id="proposal-screens"></ol>
+    <div id="assumptions" hidden>
+      <h2 data-t="assumptionsTitle"></h2>
+      <ul id="assumptions-list"></ul>
+    </div>
+    <div class="decide">
+      <button type="button" class="primary needs-claude" id="build" data-t="build"></button>
+      <form id="revise">
+        <label for="revision" data-t="reviseLabel"></label>
+        <div class="inline">
+          <input id="revision" maxlength="4000" required autocomplete="off">
+          <button type="submit" class="needs-claude" data-t="revise"></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-mockup" class="workspace" hidden>
+    <aside>
+      <h1 id="mockup-title"></h1>
+      <nav id="pages"></nav>
+      <div class="chat">
+        <ol class="log" id="mockup-log"></ol>
+        <form id="change">
+          <label for="change-text" data-t="changeLabel"></label>
+          <textarea id="change-text" rows="3" maxlength="4000" required></textarea>
+          <button type="submit" class="primary needs-claude" data-t="change"></button>
+        </form>
+      </div>
+      <p class="hint" data-t="fullVersion"></p>
+    </aside>
+    <div class="stage">
+      <div class="toolbar">
+        <span role="group" class="segmented">
+          <button type="button" data-width="desktop" data-t="desktop"></button>
+          <button type="button" data-width="mobile" data-t="mobile"></button>
+        </span>
+        <span class="hint" data-t="clickHint"></span>
+      </div>
+      <div class="canvas" id="canvas">
+        <!-- No scripts run inside: the mockup pages have none and the sandbox would not allow them. -->
+        <iframe id="frame" sandbox="allow-same-origin" title="Mockup"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

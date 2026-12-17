@@ -1,8 +1,12 @@
 #!/usr/bin/env node
-// The demo's local MCP server: JSON-RPC over stdin / stdout, no dependencies, no network.
+// The demo's local MCP server: JSON-RPC over stdin / stdout, no dependencies, no internet. The app
+// window (app_open) is served from this process too, on 127.0.0.1 only.
 import fs from 'node:fs';
 import readline from 'node:readline';
-import { callTool, tools } from '../lib/tools.mjs';
+import { callTool, tools as mockupTools } from '../lib/tools.mjs';
+import { appTools, noteWrite, stopApp } from '../app/tools.mjs';
+
+const tools = [...mockupTools, ...appTools];
 
 const { version } = JSON.parse(fs.readFileSync(new URL('../../.claude-plugin/plugin.json', import.meta.url), 'utf8'));
 
@@ -16,15 +20,16 @@ async function handle({ id, method, params }) {
         protocolVersion: params?.protocolVersion ?? '2025-06-18',
         capabilities: { tools: {} },
         serverInfo: { name: 'jira-companion-demo', version },
-        instructions: 'DEMO: clickable UI mockups from a description. Start with the jira-companion-demo:mockup skill.',
+        instructions: 'DEMO: clickable UI mockups from a description. Start with the jira-companion-demo:app skill (a window) or jira-companion-demo:mockup (in the terminal).',
       };
     case 'ping':
       return {};
     case 'tools/list':
       return { tools: tools.map(({ handler, ...tool }) => tool) };
     case 'tools/call': {
-      const result = await callTool(params?.name, params?.arguments);
+      const result = await callTool(tools, params?.name, params?.arguments);
       if (!result) throw rpcError(-32602, `Unknown tool: ${params?.name}`);
+      if (params.name === 'mockup_write' && result.result?.written) noteWrite(result.result.slug);
       return { content: [{ type: 'text', text: result.text }], isError: result.isError };
     }
     default:
@@ -33,7 +38,12 @@ async function handle({ id, method, params }) {
   }
 }
 
-readline.createInterface({ input: process.stdin }).on('line', async (line) => {
+const input = readline.createInterface({ input: process.stdin });
+// The Claude Code session is over: the window's server ends with it.
+input.on('close', stopApp);
+process.on('exit', stopApp);
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(0));
+input.on('line', async (line) => {
   if (!line.trim()) return;
   let msg;
   try {

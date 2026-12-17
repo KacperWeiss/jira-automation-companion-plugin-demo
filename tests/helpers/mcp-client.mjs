@@ -3,8 +3,8 @@ import { spawn } from 'node:child_process';
 import readline from 'node:readline';
 import { SERVER_SCRIPT } from './paths.mjs';
 
-export async function startMcpServer(home) {
-  const child = spawn(process.execPath, [SERVER_SCRIPT], { env: { ...process.env, JCA_DEMO_HOME: home }, stdio: ['pipe', 'pipe', 'inherit'] });
+export async function startMcpServer(home, env = {}) {
+  const child = spawn(process.execPath, [SERVER_SCRIPT], { env: { ...process.env, JCA_DEMO_HOME: home, ...env }, stdio: ['pipe', 'pipe', 'inherit'] });
   const pending = new Map();
   let nextId = 1;
   readline.createInterface({ input: child.stdout }).on('line', (line) => {

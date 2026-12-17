@@ -64,14 +64,13 @@ export const tools = [
   },
 ];
 
-const byName = new Map(tools.map((t) => [t.name, t]));
-
-/** Runs one tool: { text, isError }. Never throws for a tool's own error; an unknown name -> undefined. */
-export async function callTool(name, args) {
-  const tool = byName.get(name);
+/** Runs one of the given tools: { text, isError, result? }. A tool's own error never throws; an unknown name -> undefined. */
+export async function callTool(available, name, args) {
+  const tool = available.find((t) => t.name === name);
   if (!tool) return undefined;
   try {
-    return { text: JSON.stringify(await tool.handler(args ?? {})), isError: false };
+    const result = await tool.handler(args ?? {});
+    return { text: JSON.stringify(result), isError: false, result };
   } catch (err) {
     return { text: err.message, isError: true };
   }
