@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.700
+Jira Companion dla programistów: od zgłoszenia do pull requesta, w jednym oknie.
+
+00:00:07.100 --> 00:00:13.700
+To moje zgłoszenia, z podpowiedzią, które wziąć najpierw i dlaczego.
+
+00:00:14.100 --> 00:00:23.000
+Zlecam jedno Claude. Po mojej zgodzie zaczyna od nowej gałęzi i statusu In Progress.
+
+00:00:23.400 --> 00:00:29.267
+Odpowiedzi na otwarte pytania są w komentarzu, więc pyta, czy może im zaufać.
+
+00:00:29.667 --> 00:00:38.367
+Potem plan: pliki, kroki i testy. Zatwierdzam go, zanim powstanie jakikolwiek kod.
+
+00:00:38.767 --> 00:00:48.867
+Kod jest napisany i sprawdzony. Widzę każdą zmianę i stan każdego kryterium akceptacji.
+
+00:00:49.267 --> 00:01:01.167
+Przy przekazaniu do recenzji jeden ekran pokazuje push, pull request i komentarz w Jirze.
+
+00:01:01.567 --> 00:01:08.867
+Pull request jest otwarty, testy przechodzą, a zgłoszenie ma status In Review.
+
+00:01:09.267 --> 00:01:17.267
+Chcesz większej kontroli? W ręcznym trybie uprawnień każda zmiana pliku to karta, która czeka na zgodę.
+
+00:01:17.667 --> 00:01:32.500
+W tym większym zgłoszeniu czterej niezależni recenzenci zgłosili pięć uwag. Zaznaczam, co poprawić, a Claude to poprawia.
+
+00:01:32.900 --> 00:01:36.933
+Masz kontrolę nad kodem, a implementacją zajmuje się Claude.

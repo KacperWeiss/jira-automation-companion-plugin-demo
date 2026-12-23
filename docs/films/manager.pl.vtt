@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:09.133
+Oto Jira Companion, wtyczka do Claude Code. Pracujesz w oknie i nic nie trafia do Jiry ani Confluence bez Twojej zgody.
+
+00:00:09.533 --> 00:00:18.900
+Zaczyna się od pomysłu opisanego zwykłymi słowami. Przy specyfikacji Claude pyta o to, czego brakuje, po jednym pytaniu.
+
+00:00:19.300 --> 00:00:24.433
+Gdy dwie moje odpowiedzi są sprzeczne, mówi o tym i zostawia mi decyzję.
+
+00:00:24.833 --> 00:00:35.800
+Czytam gotową stronę, zatwierdzam i jest w Confluence.
+
+00:00:36.200 --> 00:00:48.033
+Teraz makiety. Opisuję aplikację, a Claude proponuje ekrany.
+
+00:00:48.433 --> 00:01:02.533
+Potem buduje klikalną makietę, na komputer i telefon.
+
+00:01:02.933 --> 00:01:12.700
+Proszę o jedną zmianę: w czym każdy fryzjer jest najlepszy. I już jest.
+
+00:01:13.100 --> 00:01:22.367
+Obrazy makiety trafiają na stronę specyfikacji.
+
+00:01:22.767 --> 00:01:31.533
+Skrót AI to krótka wersja do planowania. Każde wymaganie ma numer, więc wiadomo, skąd wzięło się każde zgłoszenie.
+
+00:01:31.933 --> 00:01:47.533
+Teraz backlog: epiki, zgłoszenia, kryteria akceptacji i wyceny. Jedna zgoda tworzy to wszystko w Jirze.
+
+00:01:47.933 --> 00:01:54.833
+Specyfikacja dostaje tabelę: każde wymaganie ze swoimi zgłoszeniami.
+
+00:01:55.233 --> 00:02:06.533
+Potem kolejność prac: co na co czeka, co można robić równolegle i co decyduje o terminie.
+
+00:02:06.933 --> 00:02:14.233
+W trakcie sprintu raport pokazuje postęp, ryzyka i pytania, które warto zadać.
+
+00:02:14.633 --> 00:02:19.433
+A widok Stand-up pokazuje, kto co zrobił i kto czeka na odpowiedź.
+
+00:02:19.833 --> 00:02:28.233
+Backlog health sprawdza każde zgłoszenie i mówi, które nie są gotowe i dlaczego.
+
+00:02:28.633 --> 00:02:37.433
+Proszę o zmianę własnymi słowami i widzę dokładnie, co się zmieni, zanim cokolwiek się zapisze.
+
+00:02:37.833 --> 00:02:48.333
+Na koniec sprintu jeden plan zamyka go, przenosi niedokończone zgłoszenia i startuje następny.
+
+00:02:48.733 --> 00:02:53.599
+Po mojej zgodzie nowy sprint działa w Jirze, z celem, który podałem.
+
+00:02:53.999 --> 00:02:58.533
+Od pomysłu do zaplanowanego sprintu, a na każdym kroku decydujesz Ty.

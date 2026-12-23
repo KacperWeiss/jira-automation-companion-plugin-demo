@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.200
+Ustawienia Jira Companion: co gdzie jest i jak zmienić coś dla całego zespołu.
+
+00:00:06.600 --> 00:00:12.567
+All settings pokazuje wszystko na jednej stronie. Otwiera się od razu, bez udziału Claude.
+
+00:00:12.967 --> 00:00:20.000
+Najpierw połączenia: adresy Jiry i Confluence, Twoje konto i to, czy działają.
+
+00:00:20.400 --> 00:00:26.600
+Token jest tajny, więc ustawiasz go we własnym terminalu. Stąd tylko kopiujesz polecenie.
+
+00:00:27.000 --> 00:00:36.200
+This repository to ustawienia wspólne dla zespołu: projekt, tablica, nazwy statusów, nazwa gałęzi i strona w Confluence.
+
+00:00:36.600 --> 00:00:42.800
+Definition of Ready mówi, co musi mieć zgłoszenie, zanim zaczną się prace, osobno dla każdego typu.
+
+00:00:43.200 --> 00:00:52.800
+Na końcu ustawienia tylko Twoje: podpis w commitach Claude, język okna i edytor do otwierania plików.
+
+00:00:53.200 --> 00:01:00.733
+Teraz zmieniam Definition of Ready: błąd wymaga też podania przeglądarki i urządzenia.
+
+00:01:01.133 --> 00:01:06.933
+Widzę stan przed i po, i zatwierdzam.
+
+00:01:07.333 --> 00:01:20.833
+Żeby ją udostępnić, Claude przygotowuje gałąź, commit i pull request. Moja gałąź zostaje bez zmian.
+
+00:01:21.233 --> 00:01:24.833
+Cały zespół może ocenić zmianę.

@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.700
+This is Jira Companion for developers: from an issue to a pull request, in one window.
+
+00:00:07.100 --> 00:00:13.700
+These are my issues, with a hint which one to take first and why.
+
+00:00:14.100 --> 00:00:23.000
+I let Claude implement one. After my yes, it starts with a new branch and the status In Progress.
+
+00:00:23.400 --> 00:00:29.267
+The answers to open questions come from a comment, so it asks whether to trust them.
+
+00:00:29.667 --> 00:00:38.367
+Then a plan: the files, the steps and the tests. I approve it before any code is written.
+
+00:00:38.767 --> 00:00:48.867
+The code is written and reviewed. I see each change and the state of every acceptance criterion.
+
+00:00:49.267 --> 00:01:01.167
+For the hand-off, one screen shows the push, the pull request and the Jira comment.
+
+00:01:01.567 --> 00:01:08.867
+The pull request is open, its tests pass, and the issue is In Review.
+
+00:01:09.267 --> 00:01:17.267
+Want more control? In the manual permission mode, every file change is a card that waits for me.
+
+00:01:17.667 --> 00:01:32.500
+On this larger issue, four independent reviewers found five points. I tick the ones to fix, and Claude fixes them.
+
+00:01:32.900 --> 00:01:36.933
+You stay in charge of the code while Claude does the implementation.

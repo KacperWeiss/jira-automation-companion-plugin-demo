@@ -8,6 +8,11 @@
 **[Zobacz demo online](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/pl.html)**, bez
 instalowania: klikalna makieta i kompletna przykładowa specyfikacja.
 
+**[Zobacz pełną wersję w działaniu](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/pl.html#films)**: trzy krótkie filmy, dla managera, dla programisty i
+o ustawieniach (głos po angielsku, polskie napisy).
+
+[![Kadr z filmu: kolejność prac w oknie aplikacji](docs/films/manager.jpg)](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/pl.html#films)
+
 Opisz aplikację zwykłymi słowami, a dostaniesz makietę, którą można przeklikać: ekrany na komputer i
 telefon, także z sytuacjami, o których zwykle się zapomina, np. „brak wolnych terminów”.
 
@@ -100,7 +105,7 @@ jednym sposobem otwiera się też w drugim.
 [specyfikacja przygotowana przez pełną wersję](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/example-spec/pl.html),
 z makietami, kolejnością prac i rozmową, z której powstała.
 
-Pełny pokaz, z obrazami, pojawi się tutaj później.
+**Zobacz w działaniu:** [trzy krótkie filmy](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/pl.html#films).
 
 ## Przygotowanie tego demo
 
@@ -112,7 +117,7 @@ Ta lista dotyczy tylko demo, nie pełnej wersji.
 - [x] Makieta z zadania w Jirze
 - [x] Przykładowa specyfikacja, taka jaką pełna wersja zapisuje w Confluence
 - [x] Przykład do obejrzenia online
-- [ ] Pokaz wszystkich możliwości pełnej wersji
+- [x] Filmy z pełną wersją w działaniu
 
 ## Licencja
 

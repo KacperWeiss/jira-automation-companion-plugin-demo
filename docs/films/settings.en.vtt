@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.200
+These are the settings of Jira Companion: what is where, and how to change it for the whole team.
+
+00:00:06.600 --> 00:00:12.567
+All settings shows everything on one page. It opens at once, without Claude.
+
+00:00:12.967 --> 00:00:20.000
+First, the connections: the Jira and Confluence addresses, your account, and whether they work.
+
+00:00:20.400 --> 00:00:26.600
+The token is a secret, so you set it in your own terminal. Here you only copy the command.
+
+00:00:27.000 --> 00:00:36.200
+This repository is what the team shares: the project, the board, the status names, the branch name and the Confluence page.
+
+00:00:36.600 --> 00:00:42.800
+The Definition of Ready says what an issue must have before work starts, for each issue type.
+
+00:00:43.200 --> 00:00:52.800
+Last, the settings that are only yours: the signature in commits made by Claude, the language, and the editor for opening files.
+
+00:00:53.200 --> 00:01:00.733
+Now I change the Definition of Ready: a bug also needs the browser and the device.
+
+00:01:01.133 --> 00:01:06.933
+I see it before and after, and say yes.
+
+00:01:07.333 --> 00:01:20.833
+To share it, Claude prepares a branch, a commit and a pull request. My own branch stays as it is.
+
+00:01:21.233 --> 00:01:24.833
+The whole team can review the change.

@@ -9,6 +9,10 @@
 .two section { flex: 1; }
 .two h3 { margin-top: 12px; }
 .two ul { padding-left: 22px; }
+.film section { min-width: 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000000; border: 1px solid var(--line); border-radius: 8px; }
+.film video:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.two.film { margin-top: 24px; }
 pre { margin: 16px 0; padding: 16px 20px; background: var(--soft); border-radius: 8px; overflow-x: auto; }
 pre code { overflow-wrap: normal; }
 .legal { margin-top: 56px; }

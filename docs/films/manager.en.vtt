@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:09.133
+This is Jira Companion, a plugin for Claude Code. You work in a window, and nothing is saved to Jira or Confluence without your yes.
+
+00:00:09.533 --> 00:00:18.900
+It starts with an idea in plain words. For the specification, Claude asks about what is missing, one question at a time.
+
+00:00:19.300 --> 00:00:24.433
+When two of my answers clash, it says so and lets me decide.
+
+00:00:24.833 --> 00:00:35.800
+I read the finished page, say yes, and it is in Confluence.
+
+00:00:36.200 --> 00:00:48.033
+Next, the mockups. I describe the app, and Claude suggests the screens.
+
+00:00:48.433 --> 00:01:02.533
+Then it builds a mockup you can click through, for a computer and a phone.
+
+00:01:02.933 --> 00:01:12.700
+I ask for one change, what each hairdresser is best at, and it is there.
+
+00:01:13.100 --> 00:01:22.367
+The pictures of the mockup go on the specification page.
+
+00:01:22.767 --> 00:01:31.533
+The AI digest is a short version for planning. Every requirement has a number, so each issue can be traced back to one.
+
+00:01:31.933 --> 00:01:47.533
+Now the backlog: epics, issues, acceptance criteria and estimates. One yes creates all of it in Jira.
+
+00:01:47.933 --> 00:01:54.833
+The specification gets a table: each requirement with its issues.
+
+00:01:55.233 --> 00:02:06.533
+Next, the order of work: what blocks what, what can run in parallel, and what decides the deadline.
+
+00:02:06.933 --> 00:02:14.233
+During the sprint, the report shows progress, risks and questions worth asking.
+
+00:02:14.633 --> 00:02:19.433
+And the stand-up view shows who moved what, and who needs an answer.
+
+00:02:19.833 --> 00:02:28.233
+Backlog health checks every issue, and says which ones are not ready and why.
+
+00:02:28.633 --> 00:02:37.433
+I ask for a change in my own words, and see exactly what will change before anything is saved.
+
+00:02:37.833 --> 00:02:48.333
+When the sprint ends, one plan closes it, moves the unfinished issues and starts the next one.
+
+00:02:48.733 --> 00:02:53.599
+After my yes, the new sprint is running in Jira, with the goal I gave it.
+
+00:02:53.999 --> 00:02:58.533
+From an idea to a planned sprint, with you deciding at every step.

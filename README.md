@@ -8,6 +8,11 @@
 **[See the demo online](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/)**, without
 installing anything: a mockup to click through and a complete example specification.
 
+**[Watch the full version at work](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/#films)**: three short films, for a manager, a developer and
+about the settings (English voice, English and Polish subtitles).
+
+[![A frame of the film: the order of work in the app window](docs/films/manager.jpg)](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/#films)
+
 Describe an app in plain words and get a mockup you can click through: screens for computer and
 phone, including the situations people usually forget, such as "no free times".
 
@@ -101,7 +106,7 @@ also opens in the other.
 [a specification made by the full version](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/example-spec/en.html),
 with mockups, the order of work and the conversation it was made from.
 
-A full tour, with pictures, will be added here.
+**Watch it at work:** [three short films](https://kacperweiss.github.io/jira-automation-companion-plugin-demo/#films).
 
 ## Preparing this demo
 
@@ -113,7 +118,7 @@ This list is only about the demo, not about the full version.
 - [x] A mockup from a Jira issue
 - [x] An example specification, as the full version writes it in Confluence
 - [x] An example to look at online
-- [ ] A tour of everything the full version can do
+- [x] Films of the full version at work
 
 ## License
 
